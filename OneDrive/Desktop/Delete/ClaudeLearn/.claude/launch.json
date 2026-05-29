@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "empyrealdata",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "-p", "3333", "empyrealdata"],
+      "port": 3333
+    }
+  ]
+}
