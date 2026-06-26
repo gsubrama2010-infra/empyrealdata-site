@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Empyreal Data — Bento Grid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0c0c0f;--surface:#141418;--surface2:#1a1a20;
+      --border:rgba(255,255,255,0.07);
+      --cyan:#2dd4bf;--blue:#3b82f6;--purple:#a855f7;--pink:#ec4899;
+      --text:#f1f5f9;--muted:#64748b;
+      --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:64px;background:rgba(12,12,15,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:1rem}
+    .logo-name{font-weight:800;font-size:1.05rem;color:var(--text)}
+    .logo-name span{color:var(--cyan)}
+    nav ul{list-style:none;display:flex;gap:2rem}
+    nav ul a{color:var(--muted);text-decoration:none;font-size:0.875rem;font-weight:500;transition:color 0.2s}
+    nav ul a:hover{color:var(--text)}
+    .nav-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);text-decoration:none;font-weight:600;font-size:0.85rem;padding:0.45rem 1.1rem;border-radius:8px;transition:border-color 0.2s}
+    .nav-btn:hover{border-color:var(--cyan)}
+    .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 5vw 60px;text-align:center}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--cyan);background:rgba(45,212,191,0.08);border:1px solid rgba(45,212,191,0.2);padding:0.3rem 0.9rem;border-radius:100px;margin-bottom:2rem;animation:up 0.6s ease both}
+    h1{font-size:clamp(3rem,7vw,6rem);font-weight:900;line-height:1.0;letter-spacing:-0.04em;animation:up 0.6s 0.1s ease both}
+    .h1-muted{color:var(--muted)}
+    .hero-sub{margin-top:1.5rem;font-size:1.1rem;color:var(--muted);max-width:500px;line-height:1.7;animation:up 0.6s 0.2s ease both}
+    .hero-btns{margin-top:2.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;animation:up 0.6s 0.3s ease both}
+    .btn-fill{display:inline-flex;align-items:center;gap:8px;background:var(--text);color:var(--bg);font-weight:700;font-size:0.9rem;padding:0.8rem 1.75rem;border-radius:10px;text-decoration:none;transition:opacity 0.2s,transform 0.2s}
+    .btn-fill:hover{opacity:0.9;transform:translateY(-1px)}
+    .btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--muted);font-weight:600;font-size:0.9rem;padding:0.8rem 1.75rem;border-radius:10px;text-decoration:none;border:1px solid var(--border);transition:color 0.2s,border-color 0.2s}
+    .btn-outline:hover{color:var(--text);border-color:rgba(255,255,255,0.2)}
+    .bento-section{padding:6rem 5vw;max-width:1200px;margin:0 auto}
+    .bento-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .bcard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2.5rem;position:relative;overflow:hidden;transition:border-color 0.3s,transform 0.3s}
+    .bcard:hover{border-color:rgba(255,255,255,0.15);transform:translateY(-2px)}
+    .bcard::after{content:'';position:absolute;inset:0;border-radius:20px;background:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,0.03) 0%,transparent 60%);pointer-events:none}
+    .bcard-wide{grid-column:span 2}
+    .accent-cyan{--ac:var(--cyan);--ac-bg:rgba(45,212,191,0.08);--ac-b:rgba(45,212,191,0.2)}
+    .accent-blue{--ac:var(--blue);--ac-bg:rgba(59,130,246,0.08);--ac-b:rgba(59,130,246,0.2)}
+    .accent-purple{--ac:var(--purple);--ac-bg:rgba(168,85,247,0.08);--ac-b:rgba(168,85,247,0.2)}
+    .accent-pink{--ac:var(--pink);--ac-bg:rgba(236,72,153,0.08);--ac-b:rgba(236,72,153,0.2)}
+    .bcard-chip{display:inline-flex;align-items:center;gap:6px;font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ac);background:var(--ac-bg);border:1px solid var(--ac-b);padding:0.25rem 0.7rem;border-radius:100px;margin-bottom:1.25rem}
+    .bcard-title{font-size:1.3rem;font-weight:700}
+    .bcard-big-title{font-size:2rem;font-weight:800;line-height:1.1;letter-spacing:-0.02em}
+    .bcard-desc{margin-top:0.75rem;font-size:0.875rem;color:var(--muted);line-height:1.65}
+    .stat-number{font-size:3.5rem;font-weight:900;letter-spacing:-0.04em;color:var(--ac);line-height:1}
+    .stat-label{margin-top:0.5rem;font-size:0.85rem;color:var(--muted);font-weight:500}
+    .bar-chart{display:flex;align-items:flex-end;gap:5px;height:80px;margin-top:1.5rem}
+    .bar{flex:1;border-radius:4px 4px 0 0;background:var(--ac-bg);border:1px solid var(--ac-b)}
+    .bar.lit{background:var(--ac);border-color:var(--ac)}
+    .pipe-dots{display:flex;align-items:center;gap:0;margin-top:1.5rem;flex-wrap:wrap}
+    .pdot{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;border:1px solid var(--border);background:var(--surface2)}
+    .pdot.on{border-color:var(--ac);background:var(--ac-bg)}
+    .parrow{color:var(--muted);font-size:0.8rem;padding:0 4px}
+    .tag-cloud{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+    .ttag{font-family:var(--mono);font-size:0.72rem;padding:0.3rem 0.7rem;border-radius:6px;background:var(--surface2);border:1px solid var(--border);color:var(--muted)}
+    .uptime-ring{display:flex;align-items:center;justify-content:center;margin-top:1.5rem}
+    .ring-wrap{position:relative;width:100px;height:100px}
+    .ring-wrap svg{transform:rotate(-90deg)}
+    .ring-track{fill:none;stroke:var(--surface2);stroke-width:8}
+    .ring-fill{fill:none;stroke:var(--ac);stroke-width:8;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:2;transition:stroke-dashoffset 1.5s ease}
+    .ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .ring-pct{font-size:1.1rem;font-weight:800;color:var(--text)}
+    .ring-sub{font-size:0.62rem;color:var(--muted);font-weight:600;letter-spacing:0.05em}
+    .blob-card{background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(168,85,247,0.15));border-color:rgba(168,85,247,0.2)!important}
+    .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:0.4;animation:drift 8s ease-in-out infinite}
+    .blob-1{width:160px;height:160px;background:var(--blue);top:-40px;right:-40px}
+    .blob-2{width:120px;height:120px;background:var(--purple);bottom:-20px;left:20px;animation-delay:-4s}
+    @keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(10px,15px) scale(1.1)}}
+    .metrics-row{display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap}
+    .m-pill{flex:1;min-width:120px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:1rem}
+    .m-val{font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;color:var(--ac)}
+    .m-lab{font-size:0.72rem;color:var(--muted);margin-top:0.2rem}
+    #cta{padding:8rem 5vw;text-align:center}
+    .cta-inner{max-width:640px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:4rem 3rem}
+    .cta-inner h2{font-size:2.5rem;font-weight:800;letter-spacing:-0.03em}
+    .cta-inner p{color:var(--muted);margin-top:1rem;line-height:1.6}
+    .cta-row{display:flex;gap:0.75rem;margin-top:2rem;max-width:420px;margin-left:auto;margin-right:auto}
+    .cta-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:0.8rem 1rem;color:var(--text);font-family:var(--font);font-size:0.9rem;outline:none;transition:border-color 0.2s}
+    .cta-input:focus{border-color:var(--cyan)}
+    .cta-input::placeholder{color:var(--muted)}
+    .cta-btn{background:var(--text);color:var(--bg);border:none;border-radius:10px;padding:0.8rem 1.4rem;font-family:var(--font);font-weight:700;font-size:0.9rem;cursor:pointer;transition:opacity 0.2s;white-space:nowrap}
+    .cta-btn:hover{opacity:0.85}
+    footer{padding:2.5rem 5vw;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    footer span{font-size:0.82rem;color:var(--muted)}
+    .fl{display:flex;gap:1.5rem}
+    .fl a{font-size:0.82rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+    .fl a:hover{color:var(--text)}
+    @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media(max-width:768px){.bento-grid{grid-template-columns:1fr}.bcard-wide{grid-column:span 1}nav ul{display:none}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="#" class="logo"><div class="logo-icon">⚡</div><span class="logo-name">Empyreal<span>Data</span></span></a>
+  <ul><li><a href="#bento">Services</a></li><li><a href="#cta">Contact</a></li></ul>
+  <a href="#cta" class="nav-btn">Get Started</a>
+</nav>
+<div class="hero">
+  <div class="hero-eyebrow">⚡ Data Engineering Platform</div>
+  <h1>Data infra<br/><span class="h1-muted">that scales.</span></h1>
+  <p class="hero-sub">Pipelines, warehouses, and real-time streams — engineered to handle whatever you throw at them.</p>
+  <div class="hero-btns">
+    <a href="#bento" class="btn-fill">Explore Platform →</a>
+    <a href="#cta" class="btn-outline">Talk to an Engineer</a>
+  </div>
+</div>
+<section class="bento-section" id="bento">
+  <div class="bento-grid">
+    <div class="bcard bcard-wide blob-card reveal">
+      <div class="blob blob-1"></div><div class="blob blob-2"></div>
+      <div class="bcard-chip accent-purple" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.25);color:var(--purple)">Platform</div>
+      <div class="bcard-big-title">End-to-end<br/>data engineering.</div>
+      <p class="bcard-desc" style="max-width:420px">From raw source ingestion to analytics-ready gold tables — we build the entire stack so your team can focus on insights.</p>
+      <div class="metrics-row accent-purple" style="margin-top:2rem">
+        <div class="m-pill"><div class="m-val">500B</div><div class="m-lab">Events / Day</div></div>
+        <div class="m-pill"><div class="m-val">10ms</div><div class="m-lab">P99 Latency</div></div>
+        <div class="m-pill"><div class="m-val">99.9%</div><div class="m-lab">Pipeline SLA</div></div>
+      </div>
+    </div>
+    <div class="bcard accent-cyan reveal">
+      <div class="bcard-chip" style="background:var(--ac-bg);border-color:var(--ac-b);color:var(--ac)">Reliability</div>
+      <div class="bcard-title">Always-on pipelines</div>
+      <div class="uptime-ring"><div class="ring-wrap">
+        <svg viewBox="0 0 100 100" width="100" height="100">
+          <circle class="ring-track" cx="50" cy="50" r="45"/>
+          <circle class="ring-fill" cx="50" cy="50" r="45" id="ringArc"/>
+        </svg>
+        <div class="ring-label"><span class="ring-pct">99.97%</span><span class="ring-sub">UPTIME</span></div>
+      </div></div>
+    </div>
+    <div class="bcard accent-blue reveal">
+      <div class="bcard-chip" style="background:var(--ac-bg);border-color:var(--ac-b);color:var(--ac)">Workflow</div>
+      <div class="bcard-title">Automated pipeline orchestration</div>
+      <div class="pipe-dots">
+        <div class="pdot on accent-blue">📥</div><div class="parrow">›</div>
+        <div class="pdot on accent-blue">🔄</div><div class="parrow">›</div>
+        <div class="pdot on accent-blue">🏛️</div><div class="parrow">›</div>
+        <div class="pdot">📊</div><div class="parrow">›</div><div class="pdot">🚀</div>
+      </div>
+      <p class="bcard-desc">Fully observable, idempotent DAGs with automatic retry, alerting, and lineage tracking.</p>
+    </div>
+    <div class="bcard accent-pink reveal">
+      <div class="bcard-chip" style="background:var(--ac-bg);border-color:var(--ac-b);color:var(--ac)">Scale</div>
+      <div class="stat-number">200+</div><div class="stat-label">Enterprise clients worldwide</div>
+      <div class="bar-chart">
+        <div class="bar lit" style="height:40%"></div><div class="bar lit" style="height:55%"></div>
+        <div class="bar lit" style="height:45%"></div><div class="bar lit" style="height:70%"></div>
+        <div class="bar lit" style="height:60%"></div><div class="bar lit" style="height:80%"></div>
+        <div class="bar lit" style="height:90%"></div><div class="bar" style="height:65%"></div>
+      </div>
+    </div>
+    <div class="bcard accent-cyan reveal">
+      <div class="bcard-chip" style="background:var(--ac-bg);border-color:var(--ac-b);color:var(--ac)">Stack</div>
+      <div class="bcard-title">Built on industry-best tools</div>
+      <div class="tag-cloud">
+        <span class="ttag">Kafka</span><span class="ttag">Spark</span><span class="ttag">dbt</span>
+        <span class="ttag">Snowflake</span><span class="ttag">Databricks</span><span class="ttag">Airflow</span>
+        <span class="ttag">Flink</span><span class="ttag">Terraform</span><span class="ttag">Delta Lake</span><span class="ttag">MLflow</span>
+      </div>
+    </div>
+    <div class="bcard bcard-wide accent-blue reveal">
+      <div class="bcard-chip" style="background:var(--ac-bg);border-color:var(--ac-b);color:var(--ac)">Services</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:0.5rem">
+        <div><div style="font-size:1.5rem;margin-bottom:0.5rem">⚡</div><div style="font-weight:700;font-size:0.95rem">Real-Time Pipelines</div><div style="font-size:0.82rem;color:var(--muted);margin-top:0.35rem">Kafka + Flink streaming at millions of events/sec</div></div>
+        <div><div style="font-size:1.5rem;margin-bottom:0.5rem">🏗️</div><div style="font-weight:700;font-size:0.95rem">Lakehouse Architecture</div><div style="font-size:0.82rem;color:var(--muted);margin-top:0.35rem">Medallion-layer design on Databricks &amp; Snowflake</div></div>
+        <div><div style="font-size:1.5rem;margin-bottom:0.5rem">🤖</div><div style="font-weight:700;font-size:0.95rem">AI/ML Foundation</div><div style="font-size:0.82rem;color:var(--muted);margin-top:0.35rem">Feature stores, vector DBs, and model pipelines</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="cta">
+  <div class="cta-inner reveal">
+    <h2>Ready to <span style="color:var(--cyan)">engineer</span><br/>your data stack?</h2>
+    <p>Talk to a senior data engineer. No sales deck — just real architecture advice.</p>
+    <form class="cta-row" onsubmit="s(event)">
+      <input type="email" class="cta-input" placeholder="work@company.com" required/>
+      <button class="cta-btn" type="submit">Let's Talk →</button>
+    </form>
+  </div>
+</section>
+<footer><span>© 2025 Empyreal Data, Inc.</span><div class="fl"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Careers</a></div></footer>
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const ring=document.getElementById('ringArc');
+  ring.style.strokeDashoffset='283';
+  new IntersectionObserver(es=>{if(es[0].isIntersecting)ring.style.strokeDashoffset='2';},{threshold:0.5}).observe(ring);
+  function s(e){e.preventDefault();const b=e.target.querySelector('.cta-btn');b.textContent='✓ Got it!';b.style.background='#34d399';b.style.color='#022c22';}
+</script>
+</body>
+</html>

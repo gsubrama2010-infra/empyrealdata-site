@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Empyreal Data — Glass 3D</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#05040f;--c1:#6366f1;--c2:#8b5cf6;--c3:#06b6d4;--c4:#ec4899;--glass:rgba(255,255,255,0.04);--glass-border:rgba(255,255,255,0.1);--text:#f8fafc;--muted:#94a3b8;--font:'Inter',sans-serif}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden}
+    .bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+    .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.35;animation:float 12s ease-in-out infinite}
+    .orb1{width:600px;height:600px;background:var(--c1);top:-200px;left:-100px;animation-delay:0s}
+    .orb2{width:500px;height:500px;background:var(--c2);top:40%;right:-150px;animation-delay:-4s}
+    .orb3{width:400px;height:400px;background:var(--c3);bottom:-100px;left:30%;animation-delay:-8s}
+    @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.05)}66%{transform:translate(-20px,20px) scale(0.97)}}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:64px;background:rgba(5,4,15,0.5);backdrop-filter:blur(24px);border-bottom:1px solid var(--glass-border)}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .logo-gem{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;font-size:1rem}
+    .logo-name{font-weight:800;font-size:1rem;color:var(--text)}
+    .logo-name span{background:linear-gradient(90deg,var(--c1),var(--c3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    nav ul{list-style:none;display:flex;gap:2rem}
+    nav ul a{color:var(--muted);text-decoration:none;font-size:0.875rem;font-weight:500;transition:color 0.2s}
+    nav ul a:hover{color:var(--text)}
+    .nav-pill{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;text-decoration:none;font-weight:700;font-size:0.85rem;padding:0.45rem 1.2rem;border-radius:100px;transition:opacity 0.2s}
+    .nav-pill:hover{opacity:0.85}
+    .hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 5vw 60px}
+    .hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.06);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.12);padding:0.35rem 1rem;border-radius:100px;margin-bottom:2rem;animation:up 0.7s ease both}
+    h1{font-size:clamp(3.2rem,7.5vw,6.5rem);font-weight:900;line-height:1.0;letter-spacing:-0.04em;background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,0.5) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:up 0.7s 0.1s ease both}
+    .hero-sub{margin-top:1.5rem;font-size:1.1rem;color:var(--muted);max-width:500px;line-height:1.7;animation:up 0.7s 0.2s ease both}
+    .hero-btns{margin-top:2.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;animation:up 0.7s 0.3s ease both}
+    .btn-glow{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-weight:700;font-size:0.92rem;padding:0.85rem 2rem;border-radius:100px;text-decoration:none;box-shadow:0 0 30px rgba(99,102,241,0.4);transition:transform 0.2s,box-shadow 0.2s}
+    .btn-glow:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(99,102,241,0.6)}
+    .btn-ghost2{display:inline-flex;align-items:center;gap:8px;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);color:var(--text);font-weight:600;font-size:0.92rem;padding:0.85rem 2rem;border-radius:100px;text-decoration:none;transition:background 0.2s,border-color 0.2s}
+    .btn-ghost2:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2)}
+    .cards-section{position:relative;z-index:1;padding:6rem 5vw;max-width:1200px;margin:0 auto}
+    .cards-header{text-align:center;margin-bottom:4rem}
+    .cards-header .eyebrow{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--c3);margin-bottom:1rem}
+    .cards-header h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-0.03em}
+    .glass-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+    .gcard{background:var(--glass);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--glass-border);border-radius:24px;padding:2.5rem;position:relative;overflow:hidden;transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s;transform-style:preserve-3d}
+    .gcard:hover{transform:translateY(-6px) rotateX(2deg) rotateY(-1deg);border-color:rgba(255,255,255,0.2);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+    .gcard-shine{position:absolute;inset:0;border-radius:24px;background:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,0.08) 0%,transparent 55%);pointer-events:none}
+    .gcard-glow{position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;filter:blur(50px);opacity:0.2;pointer-events:none}
+    .gcard-icon{font-size:2rem;margin-bottom:1.5rem;width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1)}
+    .gcard-title{font-size:1.2rem;font-weight:700;line-height:1.3}
+    .gcard-desc{margin-top:0.75rem;font-size:0.875rem;color:var(--muted);line-height:1.7}
+    .gcard-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.5rem}
+    .gtag{font-size:0.72rem;font-weight:600;padding:0.25rem 0.65rem;border-radius:6px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6)}
+    .stats-row{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:0;border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border);background:rgba(255,255,255,0.02);backdrop-filter:blur(12px)}
+    .stat-item{flex:1;min-width:160px;padding:3rem 2rem;text-align:center;border-right:1px solid var(--glass-border)}
+    .stat-item:last-child{border-right:none}
+    .stat-v{font-size:2.8rem;font-weight:900;letter-spacing:-0.04em;background:linear-gradient(135deg,#fff,rgba(255,255,255,0.6));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .stat-l{font-size:0.82rem;color:var(--muted);margin-top:0.35rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase}
+    #cta{position:relative;z-index:1;padding:8rem 5vw;text-align:center}
+    .cta-glass{max-width:680px;margin:0 auto;background:rgba(255,255,255,0.04);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.12);border-radius:28px;padding:4.5rem 3rem;box-shadow:0 0 100px rgba(99,102,241,0.08)}
+    .cta-glass h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-0.03em;line-height:1.15}
+    .cta-glass p{margin-top:1rem;color:var(--muted);line-height:1.65}
+    .cta-form{display:flex;gap:0.75rem;margin-top:2rem;max-width:420px;margin-left:auto;margin-right:auto}
+    .ci{flex:1;background:rgba(255,255,255,0.06);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:0.85rem 1.25rem;color:var(--text);font-family:var(--font);font-size:0.9rem;outline:none;transition:border-color 0.2s}
+    .ci:focus{border-color:var(--c1)}
+    .ci::placeholder{color:var(--muted)}
+    .cs{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:none;border-radius:100px;padding:0.85rem 1.5rem;font-family:var(--font);font-weight:700;font-size:0.9rem;cursor:pointer;transition:opacity 0.2s,transform 0.2s;white-space:nowrap}
+    .cs:hover{opacity:0.9;transform:translateY(-1px)}
+    footer{position:relative;z-index:1;padding:2.5rem 5vw;border-top:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;background:rgba(5,4,15,0.5);backdrop-filter:blur(12px)}
+    footer span{font-size:0.82rem;color:var(--muted)}
+    .fl{display:flex;gap:1.5rem}
+    .fl a{font-size:0.82rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+    .fl a:hover{color:var(--text)}
+    @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media(max-width:600px){nav ul{display:none}.cta-form{flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+<nav>
+  <a href="#" class="logo"><div class="logo-gem">⚡</div><span class="logo-name">Empyreal<span>Data</span></span></a>
+  <ul><li><a href="#services">Services</a></li><li><a href="#cta">Contact</a></li></ul>
+  <a href="#cta" class="nav-pill">Get Started</a>
+</nav>
+<div class="hero">
+  <div class="hero-tag">✦ Data Engineering &amp; Infrastructure</div>
+  <h1>Move data.<br/>Move fast.</h1>
+  <p class="hero-sub">Real-time pipelines, lakehouse architectures, and AI-ready data infrastructure — built for scale from day one.</p>
+  <div class="hero-btns">
+    <a href="#services" class="btn-glow">Explore Services ↓</a>
+    <a href="#cta" class="btn-ghost2">Talk to Us</a>
+  </div>
+</div>
+<div class="stats-row reveal">
+  <div class="stat-item"><div class="stat-v">500B+</div><div class="stat-l">Events / Day</div></div>
+  <div class="stat-item"><div class="stat-v">99.97%</div><div class="stat-l">Pipeline Uptime</div></div>
+  <div class="stat-item"><div class="stat-v">10ms</div><div class="stat-l">P99 Latency</div></div>
+  <div class="stat-item"><div class="stat-v">200+</div><div class="stat-l">Enterprise Clients</div></div>
+</div>
+<section class="cards-section" id="services">
+  <div class="cards-header reveal"><div class="eyebrow">What We Do</div><h2>Every layer of your<br/>data stack, covered.</h2></div>
+  <div class="glass-grid">
+    <div class="gcard reveal"><div class="gcard-shine"></div><div class="gcard-glow" style="background:var(--c3)"></div><div class="gcard-icon">⚡</div><div class="gcard-title">Real-Time Streaming</div><p class="gcard-desc">Event-driven architectures processing millions of messages per second with exactly-once guarantees.</p><div class="gcard-tags"><span class="gtag">Kafka</span><span class="gtag">Flink</span><span class="gtag">Spark Streaming</span></div></div>
+    <div class="gcard reveal"><div class="gcard-shine"></div><div class="gcard-glow" style="background:var(--c1)"></div><div class="gcard-icon">🏗️</div><div class="gcard-title">Lakehouse &amp; Warehouse</div><p class="gcard-desc">Cloud-native medallion architecture — raw to refined, automated and observable at every layer.</p><div class="gcard-tags"><span class="gtag">Snowflake</span><span class="gtag">Databricks</span><span class="gtag">Delta Lake</span></div></div>
+    <div class="gcard reveal"><div class="gcard-shine"></div><div class="gcard-glow" style="background:var(--c2)"></div><div class="gcard-icon">🔄</div><div class="gcard-title">ETL / ELT Automation</div><p class="gcard-desc">Declarative transformation workflows with full lineage, CI/CD testing, and zero-downtime deploys.</p><div class="gcard-tags"><span class="gtag">dbt</span><span class="gtag">Airflow</span><span class="gtag">Prefect</span></div></div>
+    <div class="gcard reveal"><div class="gcard-shine"></div><div class="gcard-glow" style="background:var(--c4)"></div><div class="gcard-icon">☁️</div><div class="gcard-title">Cloud Data Platform</div><p class="gcard-desc">IaC-first data platforms on AWS, GCP, or Azure — provisioned, secured, and cost-optimized.</p><div class="gcard-tags"><span class="gtag">AWS</span><span class="gtag">GCP</span><span class="gtag">Terraform</span></div></div>
+    <div class="gcard reveal"><div class="gcard-shine"></div><div class="gcard-glow" style="background:var(--c3)"></div><div class="gcard-icon">🔍</div><div class="gcard-title">Data Observability</div><p class="gcard-desc">End-to-end data quality monitoring, anomaly detection, and lineage graphs to prevent incidents.</p><div class="gcard-tags"><span class="gtag">Monte Carlo</span><span class="gtag">Great Expectations</span></div></div>
+    <div class="gcard reveal"><div class="gcard-shine"></div><div class="gcard-glow" style="background:var(--c1)"></div><div class="gcard-icon">🤖</div><div class="gcard-title">AI / ML Foundation</div><p class="gcard-desc">Feature stores, training pipelines, and vector databases purpose-built for production ML.</p><div class="gcard-tags"><span class="gtag">Feast</span><span class="gtag">MLflow</span><span class="gtag">Pinecone</span></div></div>
+  </div>
+</section>
+<section id="cta">
+  <div class="cta-glass reveal">
+    <h2>Let's build your<br/><span style="background:linear-gradient(135deg,var(--c1),var(--c3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">data foundation.</span></h2>
+    <p>Drop your email. A senior data engineer will reach out within 24 hours — no sales fluff.</p>
+    <form class="cta-form" onsubmit="go(event)">
+      <input type="email" class="ci" placeholder="work@company.com" required/>
+      <button class="cs" type="submit">Get in Touch →</button>
+    </form>
+  </div>
+</section>
+<footer><span>© 2025 Empyreal Data, Inc.</span><div class="fl"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Careers</a></div></footer>
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.querySelectorAll('.gcard').forEach(card=>{
+    card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-0.5;const y=(e.clientY-r.top)/r.height-0.5;card.style.transform=`translateY(-6px) rotateX(${-y*8}deg) rotateY(${x*8}deg)`;});
+    card.addEventListener('mouseleave',()=>{card.style.transform='';});
+  });
+  function go(e){e.preventDefault();const b=e.target.querySelector('.cs');b.textContent='✓ We\'ll be in touch!';b.style.background='linear-gradient(135deg,#059669,#34d399)';}
+</script>
+</body>
+</html>
