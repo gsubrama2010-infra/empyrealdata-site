@@ -984,84 +984,281 @@
 </footer>
 
 <script>
-  /* ── PARTICLE CANVAS ── */
+  /* ── STAR + WORD NETWORK CANVAS ── */
   const canvas = document.getElementById('particle-canvas');
   const ctx = canvas.getContext('2d');
 
-  let W, H, particles = [], connections = [];
-  const PARTICLE_COUNT = 80;
+  let W, H;
+  const STAR_COUNT  = 220;
+  const WORD_COUNT  = 18;
+  const CONNECT_DIST = 160;
+  const WORD_CONNECT = 220;
+
+  // Tech keywords that float and connect
+  const KEYWORDS = [
+    'Kafka','Spark','dbt','Snowflake','Flink','Airflow',
+    'Delta Lake','Databricks','Terraform','Kubernetes',
+    'Redshift','BigQuery','Pinecone','MLflow','Prefect',
+    'Iceberg','Trino','OpenLineage','Feast','Superset'
+  ];
 
   function resize() {
-    W = canvas.width = window.innerWidth;
+    W = canvas.width  = window.innerWidth;
     H = canvas.height = window.innerHeight;
   }
-
   window.addEventListener('resize', resize);
   resize();
 
-  class Particle {
-    constructor() { this.reset(); }
-    reset() {
-      this.x = Math.random() * W;
-      this.y = Math.random() * H;
-      this.vx = (Math.random() - 0.5) * 0.4;
-      this.vy = (Math.random() - 0.5) * 0.4;
-      this.r = Math.random() * 1.5 + 0.5;
-      this.alpha = Math.random() * 0.5 + 0.2;
+  /* ── Star particles ── */
+  class Star {
+    constructor() { this.init(); }
+    init() {
+      this.x     = Math.random() * W;
+      this.y     = Math.random() * H;
+      this.vx    = (Math.random() - 0.5) * 0.35;
+      this.vy    = (Math.random() - 0.5) * 0.35;
+      this.r     = Math.random() * 1.8 + 0.3;
+      this.alpha = Math.random() * 0.6 + 0.15;
+      this.pulse = Math.random() * Math.PI * 2;
+      // colour: mostly cyan, occasional violet
+      this.hue   = Math.random() < 0.15 ? 'violet' : 'cyan';
     }
     update() {
-      this.x += this.vx;
-      this.y += this.vy;
+      this.x    += this.vx;
+      this.y    += this.vy;
+      this.pulse += 0.018;
       if (this.x < 0 || this.x > W) this.vx *= -1;
       if (this.y < 0 || this.y > H) this.vy *= -1;
     }
     draw() {
+      const a = this.alpha * (0.7 + 0.3 * Math.sin(this.pulse));
+      const color = this.hue === 'violet'
+        ? `rgba(180,120,255,${a})`
+        : `rgba(0,200,255,${a})`;
+      // Draw a 4-point sparkle for larger stars
+      if (this.r > 1.2) {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.pulse * 0.3);
+        ctx.fillStyle = color;
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, this.r * 2.5, this.r * 0.5, (Math.PI / 2) * i, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      } else {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+    }
+  }
+
+  /* ── Floating keyword nodes ── */
+  class WordNode {
+    constructor(word, index) {
+      this.word  = word;
+      this.x     = (index / WORD_COUNT) * W * 0.85 + W * 0.07 + (Math.random() - 0.5) * 100;
+      this.y     = Math.random() * H * 0.8 + H * 0.1;
+      this.vx    = (Math.random() - 0.5) * 0.22;
+      this.vy    = (Math.random() - 0.5) * 0.22;
+      this.alpha = 0;           // fade in
+      this.pulse = Math.random() * Math.PI * 2;
+      this.glow  = Math.random() * Math.PI * 2;
+    }
+    update() {
+      this.x    += this.vx;
+      this.y    += this.vy;
+      this.pulse += 0.012;
+      this.glow  += 0.008;
+      if (this.x < 60  || this.x > W - 60) this.vx *= -1;
+      if (this.y < 40  || this.y > H - 40) this.vy *= -1;
+      if (this.alpha < 0.85) this.alpha += 0.004;
+    }
+    draw() {
+      const a   = this.alpha * (0.75 + 0.25 * Math.sin(this.pulse));
+      const gA  = 0.5 + 0.5 * Math.sin(this.glow);
+      const fs  = Math.max(10, Math.min(14, W / 100));
+
+      ctx.font = `600 ${fs}px 'JetBrains Mono', monospace`;
+      const tw = ctx.measureText(this.word).width;
+      const pad = 8, rh = fs + pad * 2, rw = tw + pad * 2 + 8;
+
+      // Glowing pill background
+      ctx.save();
+      ctx.globalAlpha = a * 0.18;
+      ctx.fillStyle   = `rgba(0,180,255,1)`;
+      this._pill(this.x - rw / 2, this.y - rh / 2, rw, rh, 6);
+      ctx.fill();
+      ctx.restore();
+
+      // Pill border
+      ctx.save();
+      ctx.globalAlpha = a * (0.3 + 0.2 * gA);
+      ctx.strokeStyle = `rgba(0,212,255,1)`;
+      ctx.lineWidth   = 1;
+      this._pill(this.x - rw / 2, this.y - rh / 2, rw, rh, 6);
+      ctx.stroke();
+      ctx.restore();
+
+      // Text
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.fillStyle   = `rgba(180,240,255,1)`;
+      ctx.font        = `600 ${fs}px 'JetBrains Mono', monospace`;
+      ctx.textAlign   = 'center';
+      ctx.textBaseline= 'middle';
+      ctx.fillText(this.word, this.x, this.y);
+      ctx.restore();
+
+      // Dot anchor
       ctx.beginPath();
-      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(0,180,255,${this.alpha})`;
+      ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,212,255,${a * 0.9})`;
+      ctx.fill();
+    }
+    _pill(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.arcTo(x + w, y, x + w, y + r, r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+      ctx.lineTo(x + r, y + h);
+      ctx.arcTo(x, y + h, x, y + h - r, r);
+      ctx.lineTo(x, y + r);
+      ctx.arcTo(x, y, x + r, y, r);
+      ctx.closePath();
+    }
+  }
+
+  /* ── Shooting stars ── */
+  class Shooter {
+    constructor() { this.reset(); }
+    reset() {
+      this.x     = Math.random() * W;
+      this.y     = Math.random() * H * 0.5;
+      this.len   = Math.random() * 120 + 60;
+      this.speed = Math.random() * 6 + 4;
+      this.angle = Math.PI / 4 + (Math.random() - 0.5) * 0.3;
+      this.alpha = 1;
+      this.active= false;
+      this.timer = Math.random() * 400;
+    }
+    update() {
+      if (!this.active) { this.timer--; if (this.timer <= 0) this.active = true; return; }
+      this.x    += Math.cos(this.angle) * this.speed;
+      this.y    += Math.sin(this.angle) * this.speed;
+      this.alpha -= 0.025;
+      if (this.alpha <= 0) this.reset();
+    }
+    draw() {
+      if (!this.active) return;
+      const tx = this.x - Math.cos(this.angle) * this.len;
+      const ty = this.y - Math.sin(this.angle) * this.len;
+      const g  = ctx.createLinearGradient(tx, ty, this.x, this.y);
+      g.addColorStop(0, 'rgba(0,212,255,0)');
+      g.addColorStop(1, `rgba(0,212,255,${this.alpha * 0.8})`);
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(this.x, this.y);
+      ctx.strokeStyle = g;
+      ctx.lineWidth   = 1.5;
+      ctx.stroke();
+      // bright tip
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${this.alpha})`;
       ctx.fill();
     }
   }
 
-  for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+  /* ── Build scene ── */
+  const stars    = Array.from({length: STAR_COUNT},  () => new Star());
+  const words    = KEYWORDS.slice(0, WORD_COUNT).map((w, i) => new WordNode(w, i));
+  const shooters = Array.from({length: 4}, () => new Shooter());
+  const all      = [...stars, ...words]; // everything gets connection-checked
 
   let mouseX = -9999, mouseY = -9999;
   window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
 
+  function drawLine(x1, y1, x2, y2, color, width = 0.7) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth   = width;
+    ctx.stroke();
+  }
+
   function animateParticles() {
     ctx.clearRect(0, 0, W, H);
-    for (const p of particles) { p.update(); p.draw(); }
 
-    // Draw connections
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 130) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(0,180,255,${0.08 * (1 - dist / 130)})`;
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
+    // Update
+    for (const s of stars)    s.update();
+    for (const w of words)    w.update();
+    for (const sh of shooters) sh.update();
+
+    // ── Star ↔ Star connections ──
+    for (let i = 0; i < stars.length; i++) {
+      for (let j = i + 1; j < stars.length; j++) {
+        const dx = stars[i].x - stars[j].x;
+        const dy = stars[i].y - stars[j].y;
+        const d  = Math.sqrt(dx*dx + dy*dy);
+        if (d < CONNECT_DIST) {
+          const a = 0.12 * (1 - d / CONNECT_DIST);
+          drawLine(stars[i].x, stars[i].y, stars[j].x, stars[j].y,
+            `rgba(0,180,255,${a})`);
         }
       }
     }
 
-    // Mouse attractor
-    for (const p of particles) {
-      const dx = mouseX - p.x, dy = mouseY - p.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 160) {
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(mouseX, mouseY);
-        ctx.strokeStyle = `rgba(0,212,255,${0.06 * (1 - dist / 160)})`;
-        ctx.lineWidth = 0.6;
-        ctx.stroke();
+    // ── Word ↔ Word connections (brighter, thicker) ──
+    for (let i = 0; i < words.length; i++) {
+      for (let j = i + 1; j < words.length; j++) {
+        const dx = words[i].x - words[j].x;
+        const dy = words[i].y - words[j].y;
+        const d  = Math.sqrt(dx*dx + dy*dy);
+        if (d < WORD_CONNECT) {
+          const a = 0.22 * (1 - d / WORD_CONNECT) * Math.min(words[i].alpha, words[j].alpha);
+          drawLine(words[i].x, words[i].y, words[j].x, words[j].y,
+            `rgba(0,212,255,${a})`, 1.2);
+        }
       }
     }
+
+    // ── Word ↔ Star connections ──
+    for (const w of words) {
+      for (const s of stars) {
+        const dx = w.x - s.x, dy = w.y - s.y;
+        const d  = Math.sqrt(dx*dx + dy*dy);
+        if (d < CONNECT_DIST * 0.9) {
+          const a = 0.1 * (1 - d / (CONNECT_DIST * 0.9)) * w.alpha;
+          drawLine(w.x, w.y, s.x, s.y, `rgba(100,220,255,${a})`);
+        }
+      }
+    }
+
+    // ── Mouse attraction lines ──
+    for (const n of all) {
+      const dx = mouseX - n.x, dy = mouseY - n.y;
+      const d  = Math.sqrt(dx*dx + dy*dy);
+      if (d < 200) {
+        const a = 0.08 * (1 - d / 200);
+        drawLine(n.x, n.y, mouseX, mouseY, `rgba(0,212,255,${a})`);
+      }
+    }
+
+    // ── Draw stars (under words) ──
+    for (const s of stars) s.draw();
+
+    // ── Draw shooting stars ──
+    for (const sh of shooters) sh.draw();
+
+    // ── Draw word nodes (on top) ──
+    for (const w of words) w.draw();
 
     requestAnimationFrame(animateParticles);
   }
