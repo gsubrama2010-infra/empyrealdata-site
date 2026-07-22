@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empyreal Data — Engineer the Future of Data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #020408;
+      --bg2: #060d18;
+      --surface: #0a1628;
+      --border: rgba(0,180,255,0.12);
+      --cyan: #00d4ff;
+      --blue: #0066ff;
+      --violet: #7c3aed;
+      --glow-cyan: rgba(0,212,255,0.35);
+      --glow-blue: rgba(0,102,255,0.25);
+      --text: #e2eaf5;
+      --muted: #6b8aaa;
+      --font: 'Inter', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── CANVAS ── */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 68px;
+      background: rgba(2,4,8,0.7);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 36px; height: 36px;
+      position: relative;
+    }
+
+    .logo-mark svg { width: 100%; height: 100%; }
+
+    .logo-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .logo-text span { color: var(--cyan); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--cyan); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff !important;
+      padding: 0.45rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: opacity 0.2s, transform 0.2s !important;
+    }
+
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); color: #fff !important; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5vw 80px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,212,255,0.08);
+      border: 1px solid rgba(0,212,255,0.25);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      max-width: 900px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    h1 .gradient-text {
+      background: linear-gradient(135deg, var(--cyan) 0%, #4af0ff 30%, var(--blue) 70%, var(--violet) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.65;
+      font-weight: 400;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-actions {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 0 30px var(--glow-cyan), 0 4px 20px rgba(0,0,0,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px var(--glow-cyan), 0 8px 30px rgba(0,0,0,0.5);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      background: rgba(0,212,255,0.06);
+    }
+
+    /* ── METRICS STRIP ── */
+    .metrics {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    .metric-item {
+      background: var(--bg);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .metric-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .metric-label {
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      position: relative;
+      z-index: 1;
+      padding: 8rem 5vw;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      max-width: 560px;
+    }
+
+    .section-title span { color: var(--muted); }
+
+    .services-grid {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 0%, rgba(0,212,255,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: rgba(0,212,255,0.3);
+      transform: translateY(-4px);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .ic-1 { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); }
+    .ic-2 { background: rgba(0,102,255,0.1); border: 1px solid rgba(0,102,255,0.2); }
+    .ic-3 { background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2); }
+    .ic-4 { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); }
+    .ic-5 { background: rgba(0,102,255,0.1); border: 1px solid rgba(0,102,255,0.2); }
+    .ic-6 { background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2); }
+
+    .service-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .service-tags {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      background: rgba(0,212,255,0.07);
+      border: 1px solid rgba(0,212,255,0.15);
+      color: var(--cyan);
+    }
+
+    /* ── PIPELINE VIZ ── */
+    #pipeline {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 5vw;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pipeline-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .pipeline-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .pipe-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      min-width: 140px;
+    }
+
+    .pipe-icon {
+      width: 72px; height: 72px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      position: relative;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .pipe-icon.active {
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px var(--glow-cyan);
+    }
+
+    .pipe-icon.active::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.2), transparent);
+      pointer-events: none;
+    }
+
+    .pipe-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .pipe-arrow {
+      font-size: 1.5rem;
+      color: var(--cyan);
+      opacity: 0.5;
+      padding: 0 0.5rem;
+      align-self: flex-start;
+      margin-top: 1.5rem;
+    }
+
+    /* ── TECH STACK ── */
+    #stack {
+      position: relative;
+      z-index: 1;
+      padding: 8rem 5vw;
+      text-align: center;
+    }
+
+    .logos-scroll {
+      margin-top: 3rem;
+      overflow: hidden;
+      -webkit-mask: linear-gradient(90deg, transparent, #fff 15%, #fff 85%, transparent);
+      mask: linear-gradient(90deg, transparent, #fff 15%, #fff 85%, transparent);
+    }
+
+    .logos-track {
+      display: flex;
+      gap: 2rem;
+      animation: scroll 22s linear infinite;
+      width: max-content;
+    }
+
+    @keyframes scroll {
+      to { transform: translateX(-50%); }
+    }
+
+    .tech-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 1.25rem;
+      white-space: nowrap;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: border-color 0.2s;
+    }
+
+    /* ── CTA SECTION ── */
+    #cta {
+      position: relative;
+      z-index: 1;
+      padding: 8rem 5vw;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #cta::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(ellipse, rgba(0,102,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-box {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 24px;
+      padding: 4rem 3rem;
+      box-shadow: 0 0 80px rgba(0,102,255,0.1);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .cta-box p {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .cta-form {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 0.75rem;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-input {
+      flex: 1;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .cta-input:focus { border-color: var(--cyan); }
+    .cta-input::placeholder { color: var(--muted); }
+
+    .cta-submit {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.85rem 1.5rem;
+      font-family: var(--font);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 0 20px var(--glow-blue);
+    }
+
+    .cta-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 3rem 5vw;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--cyan); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── GLITCH CURSOR ── */
+    .cursor-glow {
+      position: fixed;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0,100,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      transition: left 0.12s ease, top 0.12s ease;
+    }
+
+    /* ── TERMINAL WINDOW ── */
+    .terminal {
+      background: #0a1220;
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 620px;
+      margin: 3rem auto 0;
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.75rem 1rem;
+      background: rgba(0,0,0,0.3);
+      border-bottom: 1px solid rgba(0,212,255,0.1);
+    }
+
+    .t-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .t-red { background: #ff5f57; }
+    .t-yellow { background: #febc2e; }
+    .t-green { background: #28c840; }
+
+    .terminal-title {
+      margin-left: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .terminal-body {
+      padding: 1.25rem 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.8;
+    }
+
+    .t-comment { color: #4a6a8a; }
+    .t-cmd { color: var(--cyan); }
+    .t-path { color: #a78bfa; }
+    .t-ok { color: #34d399; }
+    .t-num { color: #fbbf24; }
+
+    .t-cursor {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: var(--cyan);
+      animation: blink 1s step-end infinite;
+      vertical-align: text-bottom;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      .cta-form { flex-direction: column; }
+      .pipe-arrow { display: none; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cursor glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Particle canvas -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="36" height="36" rx="8" fill="url(#lg1)"/>
+        <path d="M8 18L14 12L20 18L26 12" stroke="#00d4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 24L14 18L20 24L26 18" stroke="rgba(0,212,255,0.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="26" cy="12" r="3" fill="#00d4ff"/>
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0a1628"/>
+            <stop offset="1" stop-color="#060d18"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <span class="logo-text">Empyreal<span>Data</span></span>
+  </a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pipeline">How It Works</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#cta" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Data Engineering &amp; Infrastructure
+  </div>
+  <h1>
+    Engineer the<br/>
+    <span class="gradient-text">Future of Data</span>
+  </h1>
+  <p class="hero-sub">
+    We build the pipelines, platforms, and architectures that transform raw data
+    into your most powerful competitive asset.
+  </p>
+  <div class="hero-actions">
+    <a href="#cta" class="btn-primary">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      Start Your Data Journey
+    </a>
+    <a href="#services" class="btn-ghost">
+      Explore Services
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <!-- Terminal window -->
+  <div class="terminal">
+    <div class="terminal-bar">
+      <span class="t-dot t-red"></span>
+      <span class="t-dot t-yellow"></span>
+      <span class="t-dot t-green"></span>
+      <span class="terminal-title">empyreal-pipeline v3.2.1</span>
+    </div>
+    <div class="terminal-body" id="terminalBody">
+      <span class="t-comment"># Initializing Empyreal Data pipeline...</span><br/>
+      <span class="t-cmd">$ </span><span class="t-path">empyreal</span> ingest <span class="t-path">--source</span>=kafka <span class="t-path">--batch-size</span>=<span class="t-num">50000</span><br/>
+      <span class="t-ok">✓</span> Connected to Kafka cluster (3 brokers)<br/>
+      <span class="t-ok">✓</span> Schema registry validated — <span class="t-num">142</span> schemas loaded<br/>
+      <span class="t-ok">✓</span> Streaming <span class="t-num">1.2M</span> events/sec → Spark cluster<br/>
+      <span class="t-cmd">$ </span><span class="t-path">empyreal</span> transform <span class="t-path">--engine</span>=dbt <span class="t-path">--env</span>=prod<br/>
+      <span class="t-ok">✓</span> <span class="t-num">87</span> models compiled, <span class="t-num">0</span> errors<br/>
+      <span class="t-ok">✓</span> Data freshness: <span class="t-num">99.97%</span> SLA achieved<br/>
+      <span class="t-cmd">$</span> <span class="t-cursor"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ── METRICS ── -->
+<div class="metrics reveal">
+  <div class="metric-item">
+    <div class="metric-num" data-target="500">0</div>
+    <div class="metric-label">Billion Events/Day</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num" data-target="99.99">0</div>
+    <div class="metric-label">Pipeline Uptime %</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num" data-target="10">0</div>
+    <div class="metric-label">ms P99 Latency</div>
+  </div>
+  <div class="metric-item">
+    <div class="metric-num" data-target="200">0</div>
+    <div class="metric-label">Enterprise Clients</div>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="section-label">What We Build</div>
+  <h2 class="section-title">End-to-end data engineering, <span>at any scale</span></h2>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon ic-1">⚡</div>
+      <div class="service-title">Real-Time Pipelines</div>
+      <p class="service-desc">Stream processing architectures that handle millions of events per second with sub-millisecond latency guarantees.</p>
+      <div class="service-tags">
+        <span class="tag">Apache Kafka</span>
+        <span class="tag">Flink</span>
+        <span class="tag">Spark Streaming</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon ic-2">🏗️</div>
+      <div class="service-title">Data Warehouse &amp; Lakehouse</div>
+      <p class="service-desc">Modern cloud-native storage architectures — from raw lake ingestion through gold-layer analytics-ready tables.</p>
+      <div class="service-tags">
+        <span class="tag">Snowflake</span>
+        <span class="tag">Databricks</span>
+        <span class="tag">Delta Lake</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon ic-3">🔄</div>
+      <div class="service-title">ETL / ELT Automation</div>
+      <p class="service-desc">Reliable, observable data transformation workflows with full lineage tracking, automated testing, and CI/CD.</p>
+      <div class="service-tags">
+        <span class="tag">dbt</span>
+        <span class="tag">Airflow</span>
+        <span class="tag">Prefect</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon ic-4">☁️</div>
+      <div class="service-title">Cloud Data Platform</div>
+      <p class="service-desc">Infrastructure-as-code data platforms on AWS, GCP, or Azure — scalable, secure, cost-optimized from day one.</p>
+      <div class="service-tags">
+        <span class="tag">AWS</span>
+        <span class="tag">GCP</span>
+        <span class="tag">Terraform</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon ic-5">🔍</div>
+      <div class="service-title">Data Observability</div>
+      <p class="service-desc">End-to-end data quality monitoring, anomaly detection, and lineage visualization to stop data incidents before they escalate.</p>
+      <div class="service-tags">
+        <span class="tag">Monte Carlo</span>
+        <span class="tag">Great Expectations</span>
+        <span class="tag">OpenLineage</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon ic-6">🤖</div>
+      <div class="service-title">AI/ML Data Foundation</div>
+      <p class="service-desc">Feature stores, model training pipelines, and vector databases purpose-built for production ML workloads.</p>
+      <div class="service-tags">
+        <span class="tag">Feast</span>
+        <span class="tag">MLflow</span>
+        <span class="tag">Pinecone</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PIPELINE VIZ ── -->
+<section id="pipeline">
+  <div class="pipeline-header reveal">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title" style="margin:0 auto; text-align:center;">Your data, end-to-end</h2>
+  </div>
+
+  <div class="pipeline-flow reveal">
+    <div class="pipe-step">
+      <div class="pipe-icon active">📥</div>
+      <div class="pipe-label">Ingest</div>
+    </div>
+    <div class="pipe-arrow">›</div>
+    <div class="pipe-step">
+      <div class="pipe-icon">🔄</div>
+      <div class="pipe-label">Transform</div>
+    </div>
+    <div class="pipe-arrow">›</div>
+    <div class="pipe-step">
+      <div class="pipe-icon">🏛️</div>
+      <div class="pipe-label">Store</div>
+    </div>
+    <div class="pipe-arrow">›</div>
+    <div class="pipe-step">
+      <div class="pipe-icon">🔍</div>
+      <div class="pipe-label">Monitor</div>
+    </div>
+    <div class="pipe-arrow">›</div>
+    <div class="pipe-step">
+      <div class="pipe-icon">📊</div>
+      <div class="pipe-label">Serve</div>
+    </div>
+    <div class="pipe-arrow">›</div>
+    <div class="pipe-step">
+      <div class="pipe-icon">🚀</div>
+      <div class="pipe-label">Scale</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TECH STACK ── -->
+<section id="stack">
+  <div class="section-label reveal">Technology Partners</div>
+  <h2 class="section-title reveal" style="margin: 0 auto; text-align:center;">Built on the best <span>in the industry</span></h2>
+
+  <div class="logos-scroll" style="margin-top:3rem;">
+    <div class="logos-track" id="logoTrack">
+      <span class="tech-chip">⚡ Apache Kafka</span>
+      <span class="tech-chip">❄️ Snowflake</span>
+      <span class="tech-chip">🧱 Databricks</span>
+      <span class="tech-chip">🔄 dbt</span>
+      <span class="tech-chip">🌊 Apache Flink</span>
+      <span class="tech-chip">☁️ AWS</span>
+      <span class="tech-chip">🔵 Google Cloud</span>
+      <span class="tech-chip">🟣 Azure</span>
+      <span class="tech-chip">🔥 Apache Spark</span>
+      <span class="tech-chip">📦 Terraform</span>
+      <span class="tech-chip">🐙 Airflow</span>
+      <span class="tech-chip">🌀 Prefect</span>
+      <span class="tech-chip">📐 Great Expectations</span>
+      <span class="tech-chip">🏪 Feast</span>
+      <span class="tech-chip">🔬 MLflow</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="tech-chip">⚡ Apache Kafka</span>
+      <span class="tech-chip">❄️ Snowflake</span>
+      <span class="tech-chip">🧱 Databricks</span>
+      <span class="tech-chip">🔄 dbt</span>
+      <span class="tech-chip">🌊 Apache Flink</span>
+      <span class="tech-chip">☁️ AWS</span>
+      <span class="tech-chip">🔵 Google Cloud</span>
+      <span class="tech-chip">🟣 Azure</span>
+      <span class="tech-chip">🔥 Apache Spark</span>
+      <span class="tech-chip">📦 Terraform</span>
+      <span class="tech-chip">🐙 Airflow</span>
+      <span class="tech-chip">🌀 Prefect</span>
+      <span class="tech-chip">📐 Great Expectations</span>
+      <span class="tech-chip">🏪 Feast</span>
+      <span class="tech-chip">🔬 MLflow</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section id="cta">
+  <div class="cta-box reveal">
+    <div class="section-label" style="margin-bottom:1rem;">Ready to scale?</div>
+    <h2>Start building your<br/><span class="gradient-text">data foundation today</span></h2>
+    <p>Talk to a data engineer. No sales pitch — just an honest conversation about your architecture.</p>
+    <form class="cta-form" onsubmit="handleSubmit(event)">
+      <input type="email" class="cta-input" placeholder="your@company.com" required />
+      <button type="submit" class="cta-submit">Get in Touch →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-copy">© 2025 Empyreal Data, Inc. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Careers</a>
+    <a href="#">Blog</a>
+  </div>
+</footer>
+
+<script>
+  /* ── STAR + WORD NETWORK CANVAS ── */
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+
+  let W, H;
+  const STAR_COUNT  = 220;
+  const WORD_COUNT  = 18;
+  const CONNECT_DIST = 160;
+  const WORD_CONNECT = 220;
+
+  // Tech keywords that float and connect
+  const KEYWORDS = [
+    'Kafka','Spark','dbt','Snowflake','Flink','Airflow',
+    'Delta Lake','Databricks','Terraform','Kubernetes',
+    'Redshift','BigQuery','Pinecone','MLflow','Prefect',
+    'Iceberg','Trino','OpenLineage','Feast','Superset'
+  ];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  /* ── Star particles ── */
+  class Star {
+    constructor() { this.init(); }
+    init() {
+      this.x     = Math.random() * W;
+      this.y     = Math.random() * H;
+      this.vx    = (Math.random() - 0.5) * 0.35;
+      this.vy    = (Math.random() - 0.5) * 0.35;
+      this.r     = Math.random() * 1.8 + 0.3;
+      this.alpha = Math.random() * 0.6 + 0.15;
+      this.pulse = Math.random() * Math.PI * 2;
+      // colour: mostly cyan, occasional violet
+      this.hue   = Math.random() < 0.15 ? 'violet' : 'cyan';
+    }
+    update() {
+      this.x    += this.vx;
+      this.y    += this.vy;
+      this.pulse += 0.018;
+      if (this.x < 0 || this.x > W) this.vx *= -1;
+      if (this.y < 0 || this.y > H) this.vy *= -1;
+    }
+    draw() {
+      const a = this.alpha * (0.7 + 0.3 * Math.sin(this.pulse));
+      const color = this.hue === 'violet'
+        ? `rgba(180,120,255,${a})`
+        : `rgba(0,200,255,${a})`;
+      // Draw a 4-point sparkle for larger stars
+      if (this.r > 1.2) {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.pulse * 0.3);
+        ctx.fillStyle = color;
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, this.r * 2.5, this.r * 0.5, (Math.PI / 2) * i, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      } else {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+    }
+  }
+
+  /* ── Floating keyword nodes ── */
+  class WordNode {
+    constructor(word, index) {
+      this.word  = word;
+      this.x     = (index / WORD_COUNT) * W * 0.85 + W * 0.07 + (Math.random() - 0.5) * 100;
+      this.y     = Math.random() * H * 0.8 + H * 0.1;
+      this.vx    = (Math.random() - 0.5) * 0.22;
+      this.vy    = (Math.random() - 0.5) * 0.22;
+      this.alpha = 0;           // fade in
+      this.pulse = Math.random() * Math.PI * 2;
+      this.glow  = Math.random() * Math.PI * 2;
+    }
+    update() {
+      this.x    += this.vx;
+      this.y    += this.vy;
+      this.pulse += 0.012;
+      this.glow  += 0.008;
+      if (this.x < 60  || this.x > W - 60) this.vx *= -1;
+      if (this.y < 40  || this.y > H - 40) this.vy *= -1;
+      if (this.alpha < 0.85) this.alpha += 0.004;
+    }
+    draw() {
+      const a   = this.alpha * (0.75 + 0.25 * Math.sin(this.pulse));
+      const gA  = 0.5 + 0.5 * Math.sin(this.glow);
+      const fs  = Math.max(10, Math.min(14, W / 100));
+
+      ctx.font = `600 ${fs}px 'JetBrains Mono', monospace`;
+      const tw = ctx.measureText(this.word).width;
+      const pad = 8, rh = fs + pad * 2, rw = tw + pad * 2 + 8;
+
+      // Glowing pill background
+      ctx.save();
+      ctx.globalAlpha = a * 0.18;
+      ctx.fillStyle   = `rgba(0,180,255,1)`;
+      this._pill(this.x - rw / 2, this.y - rh / 2, rw, rh, 6);
+      ctx.fill();
+      ctx.restore();
+
+      // Pill border
+      ctx.save();
+      ctx.globalAlpha = a * (0.3 + 0.2 * gA);
+      ctx.strokeStyle = `rgba(0,212,255,1)`;
+      ctx.lineWidth   = 1;
+      this._pill(this.x - rw / 2, this.y - rh / 2, rw, rh, 6);
+      ctx.stroke();
+      ctx.restore();
+
+      // Text
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.fillStyle   = `rgba(180,240,255,1)`;
+      ctx.font        = `600 ${fs}px 'JetBrains Mono', monospace`;
+      ctx.textAlign   = 'center';
+      ctx.textBaseline= 'middle';
+      ctx.fillText(this.word, this.x, this.y);
+      ctx.restore();
+
+      // Dot anchor
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,212,255,${a * 0.9})`;
+      ctx.fill();
+    }
+    _pill(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.arcTo(x + w, y, x + w, y + r, r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+      ctx.lineTo(x + r, y + h);
+      ctx.arcTo(x, y + h, x, y + h - r, r);
+      ctx.lineTo(x, y + r);
+      ctx.arcTo(x, y, x + r, y, r);
+      ctx.closePath();
+    }
+  }
+
+  /* ── Shooting stars ── */
+  class Shooter {
+    constructor() { this.reset(); }
+    reset() {
+      this.x     = Math.random() * W;
+      this.y     = Math.random() * H * 0.5;
+      this.len   = Math.random() * 120 + 60;
+      this.speed = Math.random() * 6 + 4;
+      this.angle = Math.PI / 4 + (Math.random() - 0.5) * 0.3;
+      this.alpha = 1;
+      this.active= false;
+      this.timer = Math.random() * 400;
+    }
+    update() {
+      if (!this.active) { this.timer--; if (this.timer <= 0) this.active = true; return; }
+      this.x    += Math.cos(this.angle) * this.speed;
+      this.y    += Math.sin(this.angle) * this.speed;
+      this.alpha -= 0.025;
+      if (this.alpha <= 0) this.reset();
+    }
+    draw() {
+      if (!this.active) return;
+      const tx = this.x - Math.cos(this.angle) * this.len;
+      const ty = this.y - Math.sin(this.angle) * this.len;
+      const g  = ctx.createLinearGradient(tx, ty, this.x, this.y);
+      g.addColorStop(0, 'rgba(0,212,255,0)');
+      g.addColorStop(1, `rgba(0,212,255,${this.alpha * 0.8})`);
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(this.x, this.y);
+      ctx.strokeStyle = g;
+      ctx.lineWidth   = 1.5;
+      ctx.stroke();
+      // bright tip
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${this.alpha})`;
+      ctx.fill();
+    }
+  }
+
+  /* ── Build scene ── */
+  const stars    = Array.from({length: STAR_COUNT},  () => new Star());
+  const words    = KEYWORDS.slice(0, WORD_COUNT).map((w, i) => new WordNode(w, i));
+  const shooters = Array.from({length: 4}, () => new Shooter());
+  const all      = [...stars, ...words]; // everything gets connection-checked
+
+  let mouseX = -9999, mouseY = -9999;
+  window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+
+  function drawLine(x1, y1, x2, y2, color, width = 0.7) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth   = width;
+    ctx.stroke();
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Update
+    for (const s of stars)    s.update();
+    for (const w of words)    w.update();
+    for (const sh of shooters) sh.update();
+
+    // ── Star ↔ Star connections ──
+    for (let i = 0; i < stars.length; i++) {
+      for (let j = i + 1; j < stars.length; j++) {
+        const dx = stars[i].x - stars[j].x;
+        const dy = stars[i].y - stars[j].y;
+        const d  = Math.sqrt(dx*dx + dy*dy);
+        if (d < CONNECT_DIST) {
+          const a = 0.12 * (1 - d / CONNECT_DIST);
+          drawLine(stars[i].x, stars[i].y, stars[j].x, stars[j].y,
+            `rgba(0,180,255,${a})`);
+        }
+      }
+    }
+
+    // ── Word ↔ Word connections (brighter, thicker) ──
+    for (let i = 0; i < words.length; i++) {
+      for (let j = i + 1; j < words.length; j++) {
+        const dx = words[i].x - words[j].x;
+        const dy = words[i].y - words[j].y;
+        const d  = Math.sqrt(dx*dx + dy*dy);
+        if (d < WORD_CONNECT) {
+          const a = 0.22 * (1 - d / WORD_CONNECT) * Math.min(words[i].alpha, words[j].alpha);
+          drawLine(words[i].x, words[i].y, words[j].x, words[j].y,
+            `rgba(0,212,255,${a})`, 1.2);
+        }
+      }
+    }
+
+    // ── Word ↔ Star connections ──
+    for (const w of words) {
+      for (const s of stars) {
+        const dx = w.x - s.x, dy = w.y - s.y;
+        const d  = Math.sqrt(dx*dx + dy*dy);
+        if (d < CONNECT_DIST * 0.9) {
+          const a = 0.1 * (1 - d / (CONNECT_DIST * 0.9)) * w.alpha;
+          drawLine(w.x, w.y, s.x, s.y, `rgba(100,220,255,${a})`);
+        }
+      }
+    }
+
+    // ── Mouse attraction lines ──
+    for (const n of all) {
+      const dx = mouseX - n.x, dy = mouseY - n.y;
+      const d  = Math.sqrt(dx*dx + dy*dy);
+      if (d < 200) {
+        const a = 0.08 * (1 - d / 200);
+        drawLine(n.x, n.y, mouseX, mouseY, `rgba(0,212,255,${a})`);
+      }
+    }
+
+    // ── Draw stars (under words) ──
+    for (const s of stars) s.draw();
+
+    // ── Draw shooting stars ──
+    for (const sh of shooters) sh.draw();
+
+    // ── Draw word nodes (on top) ──
+    for (const w of words) w.draw();
+
+    requestAnimationFrame(animateParticles);
+  }
+
+  animateParticles();
+
+  /* ── CURSOR GLOW ── */
+  const glow = document.getElementById('cursorGlow');
+  window.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  /* ── SCROLL REVEAL ── */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  /* ── COUNTER ANIMATION ── */
+  function animateCounter(el) {
+    const target = parseFloat(el.dataset.target);
+    const isDecimal = String(target).includes('.');
+    const duration = 2000;
+    const start = performance.now();
+    function update(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const val = target * ease;
+      el.textContent = isDecimal ? val.toFixed(2) : Math.round(val).toLocaleString() + (target >= 100 ? '+' : '');
+      if (t < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('[data-target]').forEach(animateCounter);
+        counterObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.metrics').forEach(m => counterObserver.observe(m));
+
+  /* ── PIPELINE STEP CYCLE ── */
+  const pipeIcons = document.querySelectorAll('.pipe-icon');
+  let activePipe = 0;
+  setInterval(() => {
+    pipeIcons[activePipe].classList.remove('active');
+    activePipe = (activePipe + 1) % pipeIcons.length;
+    pipeIcons[activePipe].classList.add('active');
+  }, 900);
+
+  /* ── CTA FORM ── */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.cta-submit');
+    btn.textContent = '✓ We\'ll be in touch!';
+    btn.style.background = 'linear-gradient(135deg,#065f46,#34d399)';
+    e.target.querySelector('.cta-input').value = '';
+  }
+</script>
+</body>
+</html>
