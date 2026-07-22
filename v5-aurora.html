@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Empyreal Data — Aurora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#020010;--c1:#7c3aed;--c2:#2563eb;--c3:#06b6d4;--c4:#10b981;--text:#f8fafc;--muted:#94a3b8;--border:rgba(255,255,255,0.08);--font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden}
+    .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 20% 20%,rgba(124,58,237,0.2) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 10%,rgba(37,99,235,0.2) 0%,transparent 55%),radial-gradient(ellipse 70% 60% at 50% 80%,rgba(6,182,212,0.15) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 10% 70%,rgba(16,185,129,0.1) 0%,transparent 50%);animation:aurora 15s ease-in-out infinite}
+    @keyframes aurora{0%,100%{transform:scale(1) rotate(0deg)}33%{transform:scale(1.05) rotate(1deg)}66%{transform:scale(0.97) rotate(-0.5deg)}}
+    nav{position:fixed;top:1.5rem;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:52px;width:min(800px,90vw);background:rgba(2,0,16,0.6);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:100px}
+    .logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+    .logo-spark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--c1),var(--c3));display:flex;align-items:center;justify-content:center;font-size:0.85rem}
+    .logo-n{font-weight:800;font-size:0.95rem;letter-spacing:-0.01em}
+    .logo-n span{background:linear-gradient(90deg,#a78bfa,var(--c3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    nav ul{list-style:none;display:flex;gap:1.5rem}
+    nav ul a{color:var(--muted);text-decoration:none;font-size:0.82rem;font-weight:500;transition:color 0.2s}
+    nav ul a:hover{color:var(--text)}
+    .nav-pill{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;text-decoration:none;font-weight:700;font-size:0.8rem;padding:0.4rem 1.1rem;border-radius:100px;transition:opacity 0.2s,transform 0.2s}
+    .nav-pill:hover{opacity:0.85;transform:scale(1.03)}
+    .hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 5vw 80px}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.8);background:rgba(255,255,255,0.06);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.12);padding:0.35rem 1.1rem;border-radius:100px;margin-bottom:2.5rem;animation:up 0.8s ease both}
+    .pulse{width:6px;height:6px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(52,211,153,0.6)}50%{opacity:0.8;box-shadow:0 0 0 6px rgba(52,211,153,0)}}
+    h1{font-size:clamp(3.5rem,8vw,7rem);font-weight:900;line-height:0.95;letter-spacing:-0.05em;animation:up 0.8s 0.1s ease both}
+    .g1{background:linear-gradient(135deg,#fff 0%,#c4b5fd 40%,#93c5fd 70%,#67e8f9 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .g2{background:linear-gradient(135deg,#a78bfa 0%,#60a5fa 50%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-sub{margin-top:2rem;font-size:1.15rem;color:rgba(255,255,255,0.6);max-width:520px;line-height:1.7;font-weight:400;animation:up 0.8s 0.2s ease both}
+    .hero-btns{margin-top:2.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;animation:up 0.8s 0.3s ease both}
+    .btn-aurora{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--c1),var(--c2),var(--c3));background-size:200% 200%;animation:gradShift 4s ease infinite;color:#fff;font-weight:700;font-size:0.9rem;padding:0.9rem 2.25rem;border-radius:100px;text-decoration:none;box-shadow:0 0 40px rgba(124,58,237,0.4);transition:transform 0.2s,box-shadow 0.2s}
+    @keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    .btn-aurora:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 60px rgba(124,58,237,0.6)}
+    .btn-clear{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);font-weight:600;font-size:0.9rem;padding:0.9rem 2rem;border-radius:100px;text-decoration:none;transition:background 0.2s,border-color 0.2s}
+    .btn-clear:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.25)}
+    .hero-cards{margin-top:4rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:up 0.8s 0.4s ease both}
+    .mini-card{background:rgba(255,255,255,0.04);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.25rem 1.5rem;min-width:160px;text-align:left;transition:transform 0.3s,border-color 0.3s}
+    .mini-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.2)}
+    .mc-icon{font-size:1.5rem;margin-bottom:0.6rem}
+    .mc-val{font-size:1.6rem;font-weight:900;letter-spacing:-0.03em}
+    .mc-lab{font-size:0.72rem;color:var(--muted);margin-top:0.2rem;font-weight:500}
+    #services{position:relative;z-index:1;padding:8rem 5vw}
+    .s-header{text-align:center;margin-bottom:4rem}
+    .s-eyebrow{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#a78bfa;margin-bottom:1rem}
+    .s-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-0.03em}
+    .services-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);border-radius:24px;overflow:hidden}
+    .svc{background:rgba(2,0,16,0.6);backdrop-filter:blur(12px);padding:2.5rem;transition:background 0.3s;position:relative;overflow:hidden}
+    .svc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c1),var(--c3));transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+    .svc:hover{background:rgba(255,255,255,0.04)}
+    .svc:hover::before{transform:scaleX(1)}
+    .svc-num{font-family:var(--mono);font-size:0.72rem;color:rgba(255,255,255,0.2);margin-bottom:1rem}
+    .svc-icon{font-size:1.75rem;margin-bottom:1rem}
+    .svc-title{font-size:1.05rem;font-weight:700;margin-bottom:0.65rem}
+    .svc-desc{font-size:0.85rem;color:var(--muted);line-height:1.65}
+    .svc-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.25rem}
+    .sv-tag{font-family:var(--mono);font-size:0.68rem;padding:0.2rem 0.6rem;border-radius:6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5)}
+    #cta{position:relative;z-index:1;padding:8rem 5vw;text-align:center}
+    .cta-glow-box{max-width:700px;margin:0 auto;background:rgba(255,255,255,0.03);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.1);border-radius:28px;padding:5rem 3.5rem;position:relative;overflow:hidden}
+    .cta-glow-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,0.12) 0%,transparent 60%);pointer-events:none}
+    .cta-glow-box h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;letter-spacing:-0.04em;line-height:1.1}
+    .cta-glow-box p{margin-top:1rem;color:rgba(255,255,255,0.5);font-size:1rem;line-height:1.65}
+    .cta-input-row{margin-top:2.5rem;display:flex;gap:0.6rem;max-width:420px;margin-left:auto;margin-right:auto}
+    .aurora-input{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:100px;padding:0.85rem 1.4rem;color:var(--text);font-family:var(--font);font-size:0.88rem;outline:none;transition:border-color 0.2s}
+    .aurora-input:focus{border-color:rgba(124,58,237,0.6);box-shadow:0 0 0 3px rgba(124,58,237,0.15)}
+    .aurora-input::placeholder{color:rgba(255,255,255,0.3)}
+    .aurora-btn{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:none;border-radius:100px;padding:0.85rem 1.5rem;font-family:var(--font);font-weight:700;font-size:0.88rem;cursor:pointer;transition:opacity 0.2s,transform 0.2s;white-space:nowrap;box-shadow:0 0 20px rgba(124,58,237,0.35)}
+    .aurora-btn:hover{opacity:0.9;transform:translateY(-1px)}
+    footer{position:relative;z-index:1;padding:2.5rem 5vw;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    footer span{font-size:0.82rem;color:var(--muted)}
+    .fl{display:flex;gap:1.5rem}
+    .fl a{font-size:0.82rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+    .fl a:hover{color:var(--text)}
+    @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media(max-width:600px){nav ul{display:none}.cta-input-row{flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="aurora"></div>
+<nav>
+  <a href="#" class="logo"><div class="logo-spark">✦</div><span class="logo-n">Empyreal<span>Data</span></span></a>
+  <ul><li><a href="#services">Services</a></li><li><a href="#cta">Contact</a></li></ul>
+  <a href="#cta" class="nav-pill">Get Started</a>
+</nav>
+<div class="hero">
+  <div class="hero-badge"><span class="pulse"></span>Data Engineering &amp; Infrastructure</div>
+  <h1><span class="g1">Engineer</span><br/><span class="g2">the future</span></h1>
+  <p class="hero-sub">Pipelines, lakehouses, and real-time streams — built to handle 500 billion events a day, with 99.97% uptime.</p>
+  <div class="hero-btns">
+    <a href="#services" class="btn-aurora">Explore Platform →</a>
+    <a href="#cta" class="btn-clear">Talk to an Engineer</a>
+  </div>
+  <div class="hero-cards">
+    <div class="mini-card"><div class="mc-icon">⚡</div><div class="mc-val" style="background:linear-gradient(135deg,#a78bfa,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">500B</div><div class="mc-lab">Events / Day</div></div>
+    <div class="mini-card"><div class="mc-icon">🎯</div><div class="mc-val" style="background:linear-gradient(135deg,#34d399,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">99.97%</div><div class="mc-lab">SLA Uptime</div></div>
+    <div class="mini-card"><div class="mc-icon">🚀</div><div class="mc-val" style="background:linear-gradient(135deg,#fbbf24,#f87171);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">10ms</div><div class="mc-lab">P99 Latency</div></div>
+    <div class="mini-card"><div class="mc-icon">🌍</div><div class="mc-val" style="background:linear-gradient(135deg,#f472b6,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">200+</div><div class="mc-lab">Enterprise Clients</div></div>
+  </div>
+</div>
+<section id="services">
+  <div class="s-header reveal"><div class="s-eyebrow">What We Build</div><h2 class="s-title">Every layer of the<br/>modern data stack</h2></div>
+  <div class="services-wrap">
+    <div class="svc reveal"><div class="svc-num">01</div><div class="svc-icon">⚡</div><div class="svc-title">Real-Time Pipelines</div><p class="svc-desc">Kafka + Flink streaming architectures handling millions of events per second with exactly-once delivery.</p><div class="svc-tags"><span class="sv-tag">Kafka</span><span class="sv-tag">Flink</span><span class="sv-tag">Spark Streaming</span></div></div>
+    <div class="svc reveal"><div class="svc-num">02</div><div class="svc-icon">🏗️</div><div class="svc-title">Lakehouse Architecture</div><p class="svc-desc">Bronze-silver-gold medallion design on Databricks and Snowflake — automated, versioned, and cost-optimized.</p><div class="svc-tags"><span class="sv-tag">Snowflake</span><span class="sv-tag">Databricks</span><span class="sv-tag">Delta Lake</span></div></div>
+    <div class="svc reveal"><div class="svc-num">03</div><div class="svc-icon">🔄</div><div class="svc-title">ETL / ELT Automation</div><p class="svc-desc">Declarative pipelines with full data lineage, automated testing, and zero-downtime deployments.</p><div class="svc-tags"><span class="sv-tag">dbt</span><span class="sv-tag">Airflow</span><span class="sv-tag">Prefect</span></div></div>
+    <div class="svc reveal"><div class="svc-num">04</div><div class="svc-icon">☁️</div><div class="svc-title">Cloud Data Platform</div><p class="svc-desc">IaC-first platforms on AWS, GCP, or Azure — multi-region, secure by default, rightsized on day one.</p><div class="svc-tags"><span class="sv-tag">AWS</span><span class="sv-tag">GCP</span><span class="sv-tag">Terraform</span></div></div>
+    <div class="svc reveal"><div class="svc-num">05</div><div class="svc-icon">🔍</div><div class="svc-title">Data Observability</div><p class="svc-desc">Quality monitoring, anomaly detection, and lineage graphs that catch incidents before your users do.</p><div class="svc-tags"><span class="sv-tag">Monte Carlo</span><span class="sv-tag">Great Expectations</span></div></div>
+    <div class="svc reveal"><div class="svc-num">06</div><div class="svc-icon">🤖</div><div class="svc-title">AI / ML Foundation</div><p class="svc-desc">Feature stores, vector databases, and model training pipelines for production-grade ML workloads.</p><div class="svc-tags"><span class="sv-tag">Feast</span><span class="sv-tag">MLflow</span><span class="sv-tag">Pinecone</span></div></div>
+  </div>
+</section>
+<section id="cta">
+  <div class="cta-glow-box reveal">
+    <h2>Ready to <span class="g2">engineer</span><br/>your data stack?</h2>
+    <p>Drop your work email. A senior data engineer will reach out within 24 hours — no slides, no fluff.</p>
+    <div class="cta-input-row">
+      <input type="email" class="aurora-input" placeholder="work@company.com" id="ctaEmail"/>
+      <button class="aurora-btn" onclick="go()">Get in Touch →</button>
+    </div>
+  </div>
+</section>
+<footer><span>© 2025 Empyreal Data, Inc.</span><div class="fl"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Careers</a></div></footer>
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  function go(){const i=document.getElementById('ctaEmail');if(!i.value)return;const b=document.querySelector('.aurora-btn');b.textContent='✓ We\'ll be in touch!';b.style.background='linear-gradient(135deg,#065f46,#34d399)';i.value='';}
+</script>
+</body>
+</html>
