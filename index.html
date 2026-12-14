@@ -641,6 +641,25 @@
 
     .footer-address .sep { color: var(--muted); margin: 0 0.5rem; }
 
+    /* hidden field that only bots fill in */
+    .cta-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .cta-box .cta-form-note {
+      margin-top: 0.9rem;
+      font-size: 0.9rem;
+      color: #fca5a5;
+    }
+
+    .cta-box .cta-form-note:empty { display: none; }
+
+    .cta-submit:disabled { opacity: 0.7; cursor: wait; }
+
     /* ── ANIMATIONS ── */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(24px); }
@@ -1000,9 +1019,11 @@
     <h2>Start building your<br/><span class="gradient-text">data foundation today</span></h2>
     <p>Talk to a data engineer. No sales pitch — just an honest conversation about your architecture.</p>
     <form class="cta-form" onsubmit="handleSubmit(event)">
-      <input type="email" class="cta-input" placeholder="your@company.com" required />
+      <input type="email" name="email" class="cta-input" placeholder="your@company.com" aria-label="Your work email" autocomplete="email" maxlength="254" required />
+      <input type="text" name="website" class="cta-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <button type="submit" class="cta-submit">Get in Touch →</button>
     </form>
+    <p class="cta-form-note" role="status" aria-live="polite"></p>
     <p class="cta-email">Or email us at <a href="mailto:info@empyrealdata.com">info@empyrealdata.com</a></p>
     <p class="cta-address">Office: 140 Finchdene Square, Unit 11, Scarborough, ON&nbsp;M1X&nbsp;1B1</p>
   </div>
@@ -1351,13 +1372,39 @@
     pipeIcons[activePipe].classList.add('active');
   }, 900);
 
-  /* ── CTA FORM ── */
-  function handleSubmit(e) {
+  /* ── CTA FORM: sends the email to info@ through /api/contact ── */
+  async function handleSubmit(e) {
     e.preventDefault();
-    const btn = e.target.querySelector('.cta-submit');
-    btn.textContent = '✓ We\'ll be in touch!';
-    btn.style.background = 'linear-gradient(135deg,#065f46,#34d399)';
-    e.target.querySelector('.cta-input').value = '';
+    const form = e.target;
+    const btn = form.querySelector('.cta-submit');
+    const input = form.querySelector('.cta-input');
+    const note = form.parentElement.querySelector('.cta-form-note');
+    const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+
+    note.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: input.value.trim(),
+          website: form.querySelector('[name="website"]').value,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'failed');
+      btn.textContent = '✓ We\'ll be in touch!';
+      btn.style.background = 'linear-gradient(135deg,#065f46,#34d399)';
+      input.value = '';
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = label;
+      note.textContent = err.message === 'invalid_email'
+        ? 'Please check your email address and try again.'
+        : 'Sorry, that didn\'t go through. Please email us at info@empyrealdata.com.';
+    }
   }
 </script>
 </body>
