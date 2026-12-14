@@ -105,7 +105,7 @@ function buildEmail(data) {
   const subject = `Phone message from ${who}${company ? ` (${company})` : ""}`.slice(0, 150);
 
   const lines = [
-    `New message from the Empyreal Data phone line (1-800-257-6503).`,
+    `New message from the Empyreal Data phone line.`,
     ``,
     `Name:            ${name || "not given"}`,
     `Company:         ${company || "not given"}`,
