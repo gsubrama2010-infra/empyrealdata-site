@@ -608,6 +608,24 @@
 
     .footer-links a:hover { color: var(--cyan); }
 
+    .footer-address {
+      font-style: normal;
+      font-size: 0.82rem;
+    }
+
+    .footer-address a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-address a:hover { color: var(--cyan); }
+
+    .cta-box .cta-address {
+      margin-top: 1.75rem;
+      font-size: 0.88rem;
+    }
+
     /* ── ANIMATIONS ── */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(24px); }
@@ -970,12 +988,14 @@
       <input type="email" class="cta-input" placeholder="your@company.com" required />
       <button type="submit" class="cta-submit">Get in Touch →</button>
     </form>
+    <p class="cta-address">Office: 140 Finchdene Square, Unit 11, Scarborough, ON&nbsp;M1X&nbsp;1B1</p>
   </div>
 </section>
 
 <!-- ── FOOTER ── -->
 <footer>
   <div class="footer-copy">© 2025 Empyreal Data, Inc. All rights reserved.</div>
+  <address class="footer-address"><a href="https://www.google.com/maps/search/?api=1&amp;query=140+Finchdene+Square+Unit+11+Scarborough+ON+M1X+1B1" target="_blank" rel="noopener">140 Finchdene Square, Unit 11, Scarborough, ON&nbsp;M1X&nbsp;1B1</a></address>
   <div class="footer-links">
     <a href="#">Privacy</a>
     <a href="#">Terms</a>
