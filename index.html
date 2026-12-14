@@ -658,7 +658,10 @@
 
     .cta-box .cta-form-note:empty { display: none; }
 
-    .cta-submit:disabled { opacity: 0.7; cursor: wait; }
+    /* busy look only while sending; after a successful send the button stays locked but looks normal */
+    .cta-submit:disabled { cursor: default; }
+    .cta-submit:disabled:not(.is-sending):hover { opacity: 1; transform: none; }
+    .cta-submit.is-sending:disabled { opacity: 0.7; cursor: progress; }
 
     /* ── ANIMATIONS ── */
     @keyframes fadeUp {
@@ -1383,6 +1386,7 @@
 
     note.textContent = '';
     btn.disabled = true;
+    btn.classList.add('is-sending');
     btn.textContent = 'Sending…';
     try {
       const res = await fetch('/api/contact', {
@@ -1404,6 +1408,8 @@
       note.textContent = err.message === 'invalid_email'
         ? 'Please check your email address and try again.'
         : 'Sorry, that didn\'t go through. Please email us at info@empyrealdata.com.';
+    } finally {
+      btn.classList.remove('is-sending');
     }
   }
 </script>
