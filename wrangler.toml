@@ -1,0 +1,10 @@
+# Cloudflare Pages settings for www.empyrealdata.com.
+name = "empyrealdata-site"
+pages_build_output_dir = "."
+compatibility_date = "2026-07-22"
+
+# Practice-quiz progress (functions/api/quiz-sync.js, schema/quiz-sync.sql)
+[[d1_databases]]
+binding = "QUIZ_DB"
+database_name = "quiz-sync"
+database_id = "4dcc31d8-b657-4e80-a3aa-312ceb38aa71"
