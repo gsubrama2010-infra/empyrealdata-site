@@ -58,6 +58,20 @@ export async function onRequestPost({ request, env }) {
 
   if (await overLimit(request, "quiz-result", MAX_PER_HOUR)) return reply({ ok: false, error: "rate_limited" }, 429);
 
+  // A report id seen before was already emailed (a page can send the same report twice when it
+  // closes before the reply arrives). Without the database, or if it fails, the email still goes.
+  const db = p.rid && env.QUIZ_DB ? env.QUIZ_DB : null;
+  let claimed = false;
+  if (db) {
+    try {
+      const r = await db.prepare("INSERT INTO sent (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING").bind(p.rid, Date.now()).run();
+      if (!r.meta || r.meta.changes === 0) return reply({ ok: true, duplicate: true });
+      claimed = true;
+    } catch (err) {
+      console.log("sent table error", String(err && err.message || err));
+    }
+  }
+
   const { subject, text, html } = render(p, Date.now());
   const res = await fetch("https://api.resend.com/emails/batch", {
     method: "POST",
@@ -66,6 +80,9 @@ export async function onRequestPost({ request, env }) {
   });
   if (!res.ok) {
     console.log("Resend error", res.status, await res.text());
+    if (claimed) {
+      try { await db.prepare("DELETE FROM sent WHERE id = ?1").bind(p.rid).run(); } catch (err) {}
+    }
     return reply({ ok: false, error: "send_failed" }, 502);
   }
   return reply({ ok: true });
@@ -101,6 +118,8 @@ export function clean(d) {
   const kind = d.kind == null ? "attempt" : d.kind;
   if (kind !== "attempt" && kind !== "session") throw new Error("kind must be attempt or session");
   const subject = d.subject == null ? "" : str(d.subject, 60, "subject");
+  const rid = d.rid == null ? "" : str(d.rid, 100, "rid");
+  if (rid && !/^[A-Za-z0-9:._-]+$/.test(rid)) throw new Error("rid has characters that are not allowed");
 
   let attempt = null;
   if (kind === "attempt") {
@@ -172,7 +191,7 @@ export function clean(d) {
     g: grade(h.g),
     activeMs: time(h.activeMs, "history.activeMs"),
   }));
-  return { quiz: str(d.quiz, 100, "quiz") || "Practice quiz", kind, subject, attempt, session, progress, topics, missed, history };
+  return { quiz: str(d.quiz, 100, "quiz") || "Practice quiz", kind, subject, rid, attempt, session, progress, topics, missed, history };
 }
 
 /* ---------- the email ---------- */

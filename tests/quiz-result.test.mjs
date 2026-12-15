@@ -1,6 +1,6 @@
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { fakeCaches, req, KEY } from "./mocks.mjs";
+import { fakeCaches, fakeD1, req, KEY } from "./mocks.mjs";
 import { onRequestPost, render, clean } from "../functions/api/quiz-result.js";
 
 const URL_ = "https://www.empyrealdata.com/api/quiz-result";
@@ -111,4 +111,40 @@ test("no recipients configured gives 500 and sends nothing", async () => {
   env.QUIZ_RESULTS_TO = " , ";
   assert.equal((await post(attemptPayload())).status, 500);
   assert.equal(calls.length, 0);
+});
+
+test("the same report id is emailed once", async () => {
+  env.QUIZ_DB = fakeD1();
+  const body = { ...sessionPayload(), rid: "s:0a1b2c3d:1797357600000:12" };
+  const r1 = await post(body);
+  const r2 = await post(body);
+  assert.equal(r1.status, 200);
+  assert.equal(r2.status, 200);
+  assert.deepEqual(await r2.json(), { ok: true, duplicate: true });
+  assert.equal(calls.length, 1, "the repeat is not sent");
+  assert.equal((await post({ ...body, rid: "s:0a1b2c3d:1797357600000:13" })).status, 200);
+  assert.equal(calls.length, 2, "a different id is sent");
+});
+
+test("a report id is freed when Resend fails, so the retry is sent", async () => {
+  env.QUIZ_DB = fakeD1();
+  let fail = true;
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url, body: JSON.parse(init.body) });
+    return new Response(JSON.stringify({ data: [] }), { status: fail ? 500 : 200 });
+  };
+  const body = { ...attemptPayload(), rid: "a:0a1b2c3d:1797357600000" };
+  assert.equal((await post(body)).status, 502);
+  fail = false;
+  assert.equal((await post(body)).status, 200);
+  assert.equal(calls.length, 2);
+});
+
+test("a report id with odd characters is refused; without the database it is ignored", async () => {
+  assert.equal((await post({ ...sessionPayload(), rid: "s x<y>" })).status, 400);
+  assert.equal((await post({ ...sessionPayload(), rid: "x".repeat(101) })).status, 400);
+  const body = { ...sessionPayload(), rid: "s:0a1b2c3d:1:12" };
+  await post(body);
+  await post(body);
+  assert.equal(calls.length, 2, "no QUIZ_DB: nothing to check against, both are sent");
 });

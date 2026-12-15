@@ -1,10 +1,12 @@
 // Test helpers for the Pages Functions: an in-memory D1 that understands the
-// three quiz-sync statements, a fake Cache API, and a request builder.
+// quiz-sync and sent-report statements, a fake Cache API, and a request builder.
 
 export function fakeD1() {
   const rows = new Map(); // id -> {rev, data, updated}
+  const sent = new Map(); // report id -> at
   return {
     rows,
+    sent,
     prepare(sql) {
       const s = sql.replace(/\s+/g, " ").trim();
       return {
@@ -16,6 +18,14 @@ export function fakeD1() {
               return r ? { rev: r.rev, data: r.data } : null;
             },
             async run() {
+              if (s.startsWith("INSERT INTO sent")) {
+                if (sent.has(a[0])) return { meta: { changes: 0 } };
+                sent.set(a[0], a[1]);
+                return { meta: { changes: 1 } };
+              }
+              if (s.startsWith("DELETE FROM sent")) {
+                return { meta: { changes: sent.delete(a[0]) ? 1 : 0 } };
+              }
               if (s.startsWith("INSERT INTO progress")) {
                 if (rows.has(a[0])) return { meta: { changes: 0 } };
                 rows.set(a[0], { rev: 1, data: a[1], updated: a[2] });
