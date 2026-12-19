@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/chat/chat.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1413,5 +1414,8 @@
     }
   }
 </script>
+<!-- ── AI ASSISTANT: chat/chat.js. The AI runs in the empyreal-chat Worker; empty data-api turns it off. ── -->
+<div id="ed-chat" data-api="https://empyreal-chat.gsubrama-2010.workers.dev"></div>
+<script src="/chat/chat.js" defer></script>
 </body>
 </html>
