@@ -3,11 +3,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Empyreal Data — Engineer the Future of Data</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg viewBox='0 0 36 36' fill='none' xmlns='http://www.w3.org/2000/svg'><rect width='36' height='36' rx='8' fill='url(%23lg1)'/><path d='M8 18L14 12L20 18L26 12' stroke='%2300d4ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M8 24L14 18L20 24L26 18' stroke='rgba(0,212,255,0.4)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='26' cy='12' r='3' fill='%2300d4ff'/><defs><linearGradient id='lg1' x1='0' y1='0' x2='36' y2='36' gradientUnits='userSpaceOnUse'><stop stop-color='%230a1628'/><stop offset='1' stop-color='%23060d18'/></linearGradient></defs></svg>" />
+  <title>Empyreal Data — Data Engineering &amp; Cloud Data Platforms | Toronto</title>
+  <meta name="description" content="Empyreal Data designs and builds data pipelines, warehouses and cloud data platforms: real-time streaming, ELT automation, data observability and AI/ML data foundations. Based in Toronto, Canada." />
+  <link rel="canonical" href="https://www.empyrealdata.com/" />
+  <meta name="theme-color" content="#020408" />
+
+  <!-- Link previews (LinkedIn, Slack, iMessage, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Empyreal Data" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:url" content="https://www.empyrealdata.com/" />
+  <meta property="og:title" content="Empyreal Data — Engineer the Future of Data" />
+  <meta property="og:description" content="Data pipelines, warehouses and cloud data platforms, built end to end. Talk to a data engineer." />
+  <meta property="og:image" content="https://www.empyrealdata.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Empyreal Data: Engineer the Future of Data" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- Business details for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://www.empyrealdata.com/#organization",
+    "name": "Empyreal Data",
+    "url": "https://www.empyrealdata.com/",
+    "logo": "https://www.empyrealdata.com/apple-touch-icon.png",
+    "image": "https://www.empyrealdata.com/og-image.png",
+    "description": "Data engineering and infrastructure: real-time pipelines, data warehouses and lakehouses, ETL/ELT automation, cloud data platforms, data observability and AI/ML data foundations.",
+    "email": "info@empyrealdata.com",
+    "telephone": "+1-800-292-0528",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "140 Finchdene Square, Unit 11",
+      "addressLocality": "Scarborough",
+      "addressRegion": "ON",
+      "postalCode": "M1X 1B1",
+      "addressCountry": "CA"
+    },
+    "knowsAbout": [
+      "Data engineering",
+      "Real-time data pipelines",
+      "Data warehouses and lakehouses",
+      "ETL and ELT automation",
+      "Cloud data platforms",
+      "Data observability",
+      "AI and ML data foundations"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- One variable Inter file covers weights 400-900 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/chat/chat.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -335,15 +388,26 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 1.5rem;
-      font-size: 1.5rem;
     }
 
-    .ic-1 { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); }
-    .ic-2 { background: rgba(0,102,255,0.1); border: 1px solid rgba(0,102,255,0.2); }
-    .ic-3 { background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2); }
-    .ic-4 { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); }
-    .ic-5 { background: rgba(0,102,255,0.1); border: 1px solid rgba(0,102,255,0.2); }
-    .ic-6 { background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2); }
+    /* line icons (Lucide, ISC licence) drawn inline */
+    .service-icon svg,
+    .pipe-icon svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .service-icon svg { width: 24px; height: 24px; }
+
+    .ic-1 { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); color: var(--cyan); }
+    .ic-2 { background: rgba(0,102,255,0.1); border: 1px solid rgba(0,102,255,0.2); color: #5b9dff; }
+    .ic-3 { background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2); color: #a78bfa; }
+    .ic-4 { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); color: var(--cyan); }
+    .ic-5 { background: rgba(0,102,255,0.1); border: 1px solid rgba(0,102,255,0.2); color: #5b9dff; }
+    .ic-6 { background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2); color: #a78bfa; }
 
     .service-title {
       font-size: 1.15rem;
@@ -414,10 +478,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.75rem;
+      color: var(--muted);
       position: relative;
-      transition: border-color 0.3s, box-shadow 0.3s;
+      transition: border-color 0.3s, box-shadow 0.3s, color 0.3s;
     }
+
+    .pipe-icon svg { width: 28px; height: 28px; }
+
+    .pipe-icon.active { color: var(--cyan); }
 
     .pipe-icon.active {
       border-color: var(--cyan);
@@ -489,6 +557,14 @@
       font-weight: 600;
       color: var(--muted);
       transition: border-color 0.2s;
+    }
+
+    .tech-chip::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      opacity: 0.7;
     }
 
     /* ── CTA SECTION ── */
@@ -756,6 +832,26 @@
       .pipe-arrow { display: none; }
       nav ul { display: none; }
     }
+
+    /* touch screens: no cursor, so no cursor glow */
+    @media (hover: none), (pointer: coarse) {
+      .cursor-glow { display: none; }
+    }
+
+    /* visitors who turn off motion in their device settings get a still page */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .cursor-glow { display: none; }
+      .logos-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+      .logos-track .dup { display: none; }
+      .logos-scroll { -webkit-mask: none; mask: none; }
+    }
   </style>
 </head>
 <body>
@@ -867,7 +963,7 @@
 
   <div class="services-grid">
     <div class="service-card reveal">
-      <div class="service-icon ic-1">⚡</div>
+      <div class="service-icon ic-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg></div>
       <div class="service-title">Real-Time Pipelines</div>
       <p class="service-desc">Stream processing architectures that handle millions of events per second with sub-millisecond latency guarantees.</p>
       <div class="service-tags">
@@ -878,7 +974,7 @@
     </div>
 
     <div class="service-card reveal">
-      <div class="service-icon ic-2">🏗️</div>
+      <div class="service-icon ic-2"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></div>
       <div class="service-title">Data Warehouse &amp; Lakehouse</div>
       <p class="service-desc">Modern cloud-native storage architectures — from raw lake ingestion through gold-layer analytics-ready tables.</p>
       <div class="service-tags">
@@ -889,7 +985,7 @@
     </div>
 
     <div class="service-card reveal">
-      <div class="service-icon ic-3">🔄</div>
+      <div class="service-icon ic-3"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></div>
       <div class="service-title">ETL / ELT Automation</div>
       <p class="service-desc">Reliable, observable data transformation workflows with full lineage tracking, automated testing, and CI/CD.</p>
       <div class="service-tags">
@@ -900,7 +996,7 @@
     </div>
 
     <div class="service-card reveal">
-      <div class="service-icon ic-4">☁️</div>
+      <div class="service-icon ic-4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div>
       <div class="service-title">Cloud Data Platform</div>
       <p class="service-desc">Infrastructure-as-code data platforms on AWS, GCP, or Azure — scalable, secure, cost-optimized from day one.</p>
       <div class="service-tags">
@@ -911,7 +1007,7 @@
     </div>
 
     <div class="service-card reveal">
-      <div class="service-icon ic-5">🔍</div>
+      <div class="service-icon ic-5"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg></div>
       <div class="service-title">Data Observability</div>
       <p class="service-desc">End-to-end data quality monitoring, anomaly detection, and lineage visualization to stop data incidents before they escalate.</p>
       <div class="service-tags">
@@ -922,7 +1018,7 @@
     </div>
 
     <div class="service-card reveal">
-      <div class="service-icon ic-6">🤖</div>
+      <div class="service-icon ic-6"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 13h4"/><path d="M12 18h6a2 2 0 012 2v1"/><path d="M12 8h8"/><path d="M12 9a4.17 4.17 0 01-3 4"/><path d="M16 8V5a2 2 0 012-2"/><path d="M6 18a4 4 0 01-2-7.465"/><path d="M6.004 5.125a4 4 0 00-2.526 5.77"/><path d="M6.294 6.294A3 3 0 1112 5v13a4 4 0 11-7.967-.518"/><circle cx="16" cy="13" r="0.5" fill="currentColor"/><circle cx="18" cy="3" r="0.5" fill="currentColor"/><circle cx="20" cy="21" r="0.5" fill="currentColor"/><circle cx="20" cy="8" r="0.5" fill="currentColor"/></svg></div>
       <div class="service-title">AI/ML Data Foundation</div>
       <p class="service-desc">Feature stores, model training pipelines, and vector databases purpose-built for production ML workloads.</p>
       <div class="service-tags">
@@ -943,32 +1039,32 @@
 
   <div class="pipeline-flow reveal">
     <div class="pipe-step">
-      <div class="pipe-icon active">📥</div>
+      <div class="pipe-icon active"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/></svg></div>
       <div class="pipe-label">Ingest</div>
     </div>
     <div class="pipe-arrow">›</div>
     <div class="pipe-step">
-      <div class="pipe-icon">🔄</div>
+      <div class="pipe-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg></div>
       <div class="pipe-label">Transform</div>
     </div>
     <div class="pipe-arrow">›</div>
     <div class="pipe-step">
-      <div class="pipe-icon">🏛️</div>
+      <div class="pipe-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></div>
       <div class="pipe-label">Store</div>
     </div>
     <div class="pipe-arrow">›</div>
     <div class="pipe-step">
-      <div class="pipe-icon">🔍</div>
+      <div class="pipe-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></div>
       <div class="pipe-label">Monitor</div>
     </div>
     <div class="pipe-arrow">›</div>
     <div class="pipe-step">
-      <div class="pipe-icon">📊</div>
+      <div class="pipe-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
       <div class="pipe-label">Serve</div>
     </div>
     <div class="pipe-arrow">›</div>
     <div class="pipe-step">
-      <div class="pipe-icon">🚀</div>
+      <div class="pipe-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg></div>
       <div class="pipe-label">Scale</div>
     </div>
   </div>
@@ -981,37 +1077,37 @@
 
   <div class="logos-scroll" style="margin-top:3rem;">
     <div class="logos-track" id="logoTrack">
-      <span class="tech-chip">⚡ Apache Kafka</span>
-      <span class="tech-chip">❄️ Snowflake</span>
-      <span class="tech-chip">🧱 Databricks</span>
-      <span class="tech-chip">🔄 dbt</span>
-      <span class="tech-chip">🌊 Apache Flink</span>
-      <span class="tech-chip">☁️ AWS</span>
-      <span class="tech-chip">🔵 Google Cloud</span>
-      <span class="tech-chip">🟣 Azure</span>
-      <span class="tech-chip">🔥 Apache Spark</span>
-      <span class="tech-chip">📦 Terraform</span>
-      <span class="tech-chip">🐙 Airflow</span>
-      <span class="tech-chip">🌀 Prefect</span>
-      <span class="tech-chip">📐 Great Expectations</span>
-      <span class="tech-chip">🏪 Feast</span>
-      <span class="tech-chip">🔬 MLflow</span>
+      <span class="tech-chip">Apache Kafka</span>
+      <span class="tech-chip">Snowflake</span>
+      <span class="tech-chip">Databricks</span>
+      <span class="tech-chip">dbt</span>
+      <span class="tech-chip">Apache Flink</span>
+      <span class="tech-chip">AWS</span>
+      <span class="tech-chip">Google Cloud</span>
+      <span class="tech-chip">Azure</span>
+      <span class="tech-chip">Apache Spark</span>
+      <span class="tech-chip">Terraform</span>
+      <span class="tech-chip">Airflow</span>
+      <span class="tech-chip">Prefect</span>
+      <span class="tech-chip">Great Expectations</span>
+      <span class="tech-chip">Feast</span>
+      <span class="tech-chip">MLflow</span>
       <!-- Duplicate for seamless loop -->
-      <span class="tech-chip">⚡ Apache Kafka</span>
-      <span class="tech-chip">❄️ Snowflake</span>
-      <span class="tech-chip">🧱 Databricks</span>
-      <span class="tech-chip">🔄 dbt</span>
-      <span class="tech-chip">🌊 Apache Flink</span>
-      <span class="tech-chip">☁️ AWS</span>
-      <span class="tech-chip">🔵 Google Cloud</span>
-      <span class="tech-chip">🟣 Azure</span>
-      <span class="tech-chip">🔥 Apache Spark</span>
-      <span class="tech-chip">📦 Terraform</span>
-      <span class="tech-chip">🐙 Airflow</span>
-      <span class="tech-chip">🌀 Prefect</span>
-      <span class="tech-chip">📐 Great Expectations</span>
-      <span class="tech-chip">🏪 Feast</span>
-      <span class="tech-chip">🔬 MLflow</span>
+      <span class="tech-chip dup" aria-hidden="true">Apache Kafka</span>
+      <span class="tech-chip dup" aria-hidden="true">Snowflake</span>
+      <span class="tech-chip dup" aria-hidden="true">Databricks</span>
+      <span class="tech-chip dup" aria-hidden="true">dbt</span>
+      <span class="tech-chip dup" aria-hidden="true">Apache Flink</span>
+      <span class="tech-chip dup" aria-hidden="true">AWS</span>
+      <span class="tech-chip dup" aria-hidden="true">Google Cloud</span>
+      <span class="tech-chip dup" aria-hidden="true">Azure</span>
+      <span class="tech-chip dup" aria-hidden="true">Apache Spark</span>
+      <span class="tech-chip dup" aria-hidden="true">Terraform</span>
+      <span class="tech-chip dup" aria-hidden="true">Airflow</span>
+      <span class="tech-chip dup" aria-hidden="true">Prefect</span>
+      <span class="tech-chip dup" aria-hidden="true">Great Expectations</span>
+      <span class="tech-chip dup" aria-hidden="true">Feast</span>
+      <span class="tech-chip dup" aria-hidden="true">MLflow</span>
     </div>
   </div>
 </section>
@@ -1035,7 +1131,7 @@
 
 <!-- ── FOOTER ── -->
 <footer>
-  <div class="footer-copy">© 2025 Empyreal Data, Inc. All rights reserved.</div>
+  <div class="footer-copy">© <span id="copyYear">2026</span> Empyreal Data, Inc. All rights reserved.</div>
   <address class="footer-address"><a href="tel:+18002920528">1-800-292-0528</a><span class="sep" aria-hidden="true">·</span><a href="mailto:info@empyrealdata.com">info@empyrealdata.com</a><span class="sep" aria-hidden="true">·</span><a href="https://www.google.com/maps/search/?api=1&amp;query=140+Finchdene+Square+Unit+11+Scarborough+ON+M1X+1B1" target="_blank" rel="noopener">140 Finchdene Square, Unit&nbsp;11, Scarborough, ON&nbsp;M1X&nbsp;1B1</a></address>
   <div class="footer-links">
     <a href="#">Privacy</a>
@@ -1046,14 +1142,24 @@
 </footer>
 
 <script>
+  /* ── FOOTER YEAR ── */
+  document.getElementById('copyYear').textContent = new Date().getFullYear();
+
+  /* Visitors who turn off motion get a still background; touch screens skip the cursor effects. */
+  const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE_POINTER   = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   /* ── STAR + WORD NETWORK CANVAS ── */
   const canvas = document.getElementById('particle-canvas');
   const ctx = canvas.getContext('2d');
 
   let W, H;
-  const STAR_COUNT  = 220;
-  const WORD_COUNT  = 18;
+  // Scale the scene to the screen: a phone draws about 60 stars instead of 220.
+  const AREA         = window.innerWidth * window.innerHeight;
+  const STAR_COUNT   = Math.round(Math.min(220, Math.max(60, AREA / 9000)));
+  const WORD_COUNT   = window.innerWidth < 700 ? 8 : 18;
   const CONNECT_DIST = 160;
+  const CONNECT_D2   = CONNECT_DIST * CONNECT_DIST;
   const WORD_CONNECT = 220;
 
   // Tech keywords that float and connect
@@ -1268,9 +1374,9 @@
       for (let j = i + 1; j < stars.length; j++) {
         const dx = stars[i].x - stars[j].x;
         const dy = stars[i].y - stars[j].y;
-        const d  = Math.sqrt(dx*dx + dy*dy);
-        if (d < CONNECT_DIST) {
-          const a = 0.12 * (1 - d / CONNECT_DIST);
+        const d2 = dx*dx + dy*dy;
+        if (d2 < CONNECT_D2) {
+          const a = 0.12 * (1 - Math.sqrt(d2) / CONNECT_DIST);
           drawLine(stars[i].x, stars[i].y, stars[j].x, stars[j].y,
             `rgba(0,180,255,${a})`);
         }
@@ -1303,8 +1409,8 @@
       }
     }
 
-    // ── Mouse attraction lines ──
-    for (const n of all) {
+    // ── Mouse attraction lines (mouse and trackpad only) ──
+    if (FINE_POINTER) for (const n of all) {
       const dx = mouseX - n.x, dy = mouseY - n.y;
       const d  = Math.sqrt(dx*dx + dy*dy);
       if (d < 200) {
@@ -1322,17 +1428,24 @@
     // ── Draw word nodes (on top) ──
     for (const w of words) w.draw();
 
-    requestAnimationFrame(animateParticles);
+    if (!REDUCED_MOTION) requestAnimationFrame(animateParticles);
   }
 
+  if (REDUCED_MOTION) {
+    // One still frame with the words fully shown, redrawn only when the window changes size.
+    for (const w of words) w.alpha = 0.85;
+    window.addEventListener('resize', () => requestAnimationFrame(animateParticles));
+  }
   animateParticles();
 
-  /* ── CURSOR GLOW ── */
+  /* ── CURSOR GLOW (mouse and trackpad only) ── */
   const glow = document.getElementById('cursorGlow');
-  window.addEventListener('mousemove', e => {
-    glow.style.left = e.clientX + 'px';
-    glow.style.top = e.clientY + 'px';
-  });
+  if (FINE_POINTER && !REDUCED_MOTION) {
+    window.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+  }
 
   /* ── SCROLL REVEAL ── */
   const reveals = document.querySelectorAll('.reveal');
@@ -1345,10 +1458,10 @@
   function animateCounter(el) {
     const target = parseFloat(el.dataset.target);
     const isDecimal = String(target).includes('.');
-    const duration = 2000;
+    const duration = REDUCED_MOTION ? 0 : 2000;
     const start = performance.now();
     function update(now) {
-      const t = Math.min((now - start) / duration, 1);
+      const t = duration ? Math.min((now - start) / duration, 1) : 1;
       const ease = 1 - Math.pow(1 - t, 3);
       const val = target * ease;
       el.textContent = isDecimal ? val.toFixed(2) : Math.round(val).toLocaleString() + (target >= 100 ? '+' : '');
@@ -1370,7 +1483,7 @@
   /* ── PIPELINE STEP CYCLE ── */
   const pipeIcons = document.querySelectorAll('.pipe-icon');
   let activePipe = 0;
-  setInterval(() => {
+  if (!REDUCED_MOTION) setInterval(() => {
     pipeIcons[activePipe].classList.remove('active');
     activePipe = (activePipe + 1) % pipeIcons.length;
     pipeIcons[activePipe].classList.add('active');
