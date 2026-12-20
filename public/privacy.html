@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | Empyreal Data</title>
+  <meta name="description" content="How Empyreal Data collects, uses and protects personal information on www.empyrealdata.com and when you contact us." />
+  <link rel="canonical" href="https://www.empyrealdata.com/privacy" />
+  <meta name="theme-color" content="#020408" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      background: radial-gradient(ellipse at 50% 0%, rgba(0,102,255,0.12) 0%, transparent 55%), #020408;
+      color: #c9d6e6;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+    a { color: #00d4ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid #00d4ff; outline-offset: 3px; border-radius: 2px; }
+
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1.25rem 5vw;
+      border-bottom: 1px solid rgba(0,212,255,0.1);
+    }
+    .logo { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .logo:hover { text-decoration: none; }
+    .logo img { width: 32px; height: 32px; }
+    .logo b { font-weight: 700; }
+    .logo span { color: #00d4ff; }
+    .back { font-size: 0.9rem; font-weight: 500; }
+
+    main { max-width: 760px; margin: 0 auto; padding: 4rem 5vw 5rem; }
+    .eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #00d4ff; }
+    h1 { margin-top: 0.6rem; color: #fff; font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+    .updated { margin-top: 0.75rem; color: #6f8aa8; font-size: 0.9rem; }
+    .intro { margin-top: 1.75rem; }
+
+    .summary {
+      margin-top: 2rem; padding: 1.5rem 1.75rem;
+      background: rgba(10,18,32,0.85);
+      border: 1px solid rgba(0,212,255,0.18); border-radius: 12px;
+    }
+    .summary h2 { margin: 0; font-size: 1.05rem; }
+    .summary ul { margin-top: 0.75rem; }
+
+    nav.toc { margin-top: 2.5rem; }
+    nav.toc h2 { margin: 0 0 0.5rem; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6f8aa8; font-weight: 600; }
+    nav.toc ol { columns: 2; column-gap: 2rem; padding-left: 1.25rem; font-size: 0.93rem; }
+    nav.toc li { margin: 0.2rem 0; break-inside: avoid; }
+    @media (max-width: 560px) { nav.toc ol { columns: 1; } }
+
+    h2 { margin-top: 3rem; color: #fff; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; scroll-margin-top: 1.5rem; }
+    h3 { margin-top: 1.5rem; color: #e2eaf5; font-size: 1.05rem; font-weight: 600; }
+    p, ul, ol, dl, address { margin-top: 0.9rem; }
+    ul, ol { padding-left: 1.4rem; }
+    li { margin: 0.35rem 0; }
+    li::marker { color: #00d4ff; }
+    strong { color: #e2eaf5; font-weight: 600; }
+
+    dl.providers { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.25rem; }
+    dl.providers dt { color: #e2eaf5; font-weight: 600; }
+    dl.providers dd { margin: 0; }
+    @media (max-width: 560px) {
+      dl.providers { grid-template-columns: 1fr; gap: 0.1rem; }
+      dl.providers dd { margin-bottom: 0.6rem; }
+    }
+
+    address {
+      font-style: normal; padding: 1.25rem 1.5rem;
+      background: rgba(10,18,32,0.85);
+      border: 1px solid rgba(0,212,255,0.18); border-radius: 12px;
+    }
+
+    footer {
+      padding: 2rem 5vw; border-top: 1px solid rgba(0,212,255,0.1);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+      color: #6f8aa8; font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" /><b>Empyreal<span>Data</span></b></a>
+    <a class="back" href="/">Back to the home page</a>
+  </header>
+
+  <main>
+    <div class="eyebrow">Legal</div>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: December 20, 2026</p>
+
+    <p class="intro">Empyreal Data, Inc. (“Empyreal Data”, “we”, “us”) builds data pipelines, data platforms and related infrastructure for businesses. This policy explains what personal information we collect through www.empyrealdata.com and when you contact us, how we use it, who helps us handle it, and the choices you have. We follow Canada’s <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA).</p>
+
+    <section class="summary" aria-labelledby="short">
+      <h2 id="short">The short version</h2>
+      <ul>
+        <li>We collect only what you choose to give us when you get in touch, plus the basic technical details any website needs to run.</li>
+        <li>We don’t sell or rent your information, and we don’t use advertising, analytics or tracking cookies.</li>
+        <li>We don’t keep the messages you type into our AI chat.</li>
+        <li>You can ask to see, correct or delete your information at any time by emailing <a href="mailto:info@empyrealdata.com">info@empyrealdata.com</a>.</li>
+      </ul>
+    </section>
+
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">Contents</h2>
+      <ol>
+        <li><a href="#collect">What we collect</a></li>
+        <li><a href="#use">How we use it</a></li>
+        <li><a href="#consent">Your consent</a></li>
+        <li><a href="#chat">The AI chat assistant</a></li>
+        <li><a href="#cookies">Cookies and similar technologies</a></li>
+        <li><a href="#share">Who we share it with</a></li>
+        <li><a href="#where">Where it is stored</a></li>
+        <li><a href="#keep">How long we keep it</a></li>
+        <li><a href="#protect">How we protect it</a></li>
+        <li><a href="#training">Training and practice tools</a></li>
+        <li><a href="#rights">Your rights</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#links">Other websites</a></li>
+        <li><a href="#changes">Changes to this policy</a></li>
+        <li><a href="#contact">Contact our Privacy Officer</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="collect">1. What we collect</h2>
+    <ul>
+      <li><strong>The “Get in Touch” form.</strong> Your email address. It reaches us as an email so that we can reply to you.</li>
+      <li><strong>Emails and phone calls.</strong> Whatever you choose to tell us, such as your name, company, phone number and the details of your project. If you leave a voicemail, our telephone provider records it and sends the recording to us by email.</li>
+      <li><strong>The “Ask our AI” chat.</strong> The questions you type. See <a href="#chat">section 4</a> for how this works.</li>
+      <li><strong>Technical information.</strong> Like any website, our hosting provider receives your IP address, browser type and the pages you ask for when you visit. This is needed to deliver the site, keep it secure and stop abuse.</li>
+    </ul>
+    <p>We don’t ask for sensitive information such as financial, health or government ID details through this website. Please don’t send it to us this way.</p>
+
+    <h2 id="use">2. How we use it</h2>
+    <ul>
+      <li>To answer your questions and talk with you about our services.</li>
+      <li>To provide services to you or your organization if you become a client. Client work is also covered by our agreement with you.</li>
+      <li>To run, secure and improve our website, and to prevent spam and misuse.</li>
+      <li>To meet our legal, tax and accounting obligations.</li>
+    </ul>
+    <p>We don’t sell, rent or trade personal information. We won’t add you to a mailing list or send you marketing emails without your consent, and any marketing email we send will let you unsubscribe.</p>
+
+    <h2 id="consent">3. Your consent</h2>
+    <p>When you send us the form, email us, call us or use the chat, you agree that we may use the information you give us for the purposes in this policy. If we want to use it for anything else, we will ask you first. You can withdraw your consent at any time by contacting us. We’ll tell you if that means we can no longer do something for you, such as replying to a question.</p>
+
+    <h2 id="chat">4. The AI chat assistant</h2>
+    <p>The “Ask our AI” assistant gives quick answers about our services. Its answers are written by an AI model from Anthropic, and they can sometimes be wrong. For anything important, please talk to our team.</p>
+    <ul>
+      <li><strong>What is sent:</strong> when you ask a question, the text of your conversation is sent to Anthropic so it can write the reply.</li>
+      <li><strong>What we keep:</strong> we don’t store your chat messages. The conversation stays in your browser tab and is cleared when you close the tab.</li>
+      <li><strong>Limits:</strong> to control costs and prevent abuse, we count how many questions each visitor asks per day. We do this with a scrambled, one-way code made from your IP address that changes every day, so it can’t be traced back to you or followed from one day to the next. We keep these counts only for the current day; older ones are deleted automatically.</li>
+      <li><strong>Anthropic:</strong> Anthropic processes the messages as our service provider, under its commercial terms. Those terms don’t allow it to use the messages to train its AI models. It keeps them only for a limited time under its own privacy policy.</li>
+    </ul>
+    <p>Please don’t enter confidential, personal or financial information in the chat.</p>
+
+    <h2 id="cookies">5. Cookies and similar technologies</h2>
+    <ul>
+      <li>We don’t use cookies for advertising, analytics or tracking, and we don’t use analytics tools on this site.</li>
+      <li>The chat uses your browser’s <em>session storage</em> to remember the conversation while the tab is open. It is erased when you close the tab.</li>
+      <li>Our fonts are loaded from Google Fonts, so your browser connects to Google’s servers, which receive your IP address. Google’s handling of that data is covered by Google’s privacy policy.</li>
+    </ul>
+
+    <h2 id="share">6. Who we share it with</h2>
+    <p>We share personal information only with service providers that help us run our business, and only what they need to do their job:</p>
+    <dl class="providers">
+      <dt>Cloudflare</dt><dd>Hosts our website and chat assistant, and protects them from attacks.</dd>
+      <dt>Google</dt><dd>Business email (Google Workspace) and website fonts.</dd>
+      <dt>Resend</dt><dd>Delivers messages from our website forms to our inbox.</dd>
+      <dt>Anthropic</dt><dd>Writes the AI chat assistant’s answers.</dd>
+      <dt>Our phone provider</dt><dd>Runs our toll-free line and voicemail.</dd>
+    </dl>
+    <p>These providers must protect the information and may use it only to provide their services to us. We may also disclose information when the law requires it, to protect our rights or the safety of others, or as part of a sale or reorganization of our business, in which case the information would stay protected under this policy.</p>
+
+    <h2 id="where">7. Where it is stored</h2>
+    <p>Some of our service providers are located, or store data, outside Canada, mainly in the United States. Your information may therefore be processed and stored outside Canada, where it may be accessible to courts, law enforcement and national security authorities under the laws of those countries.</p>
+
+    <h2 id="keep">8. How long we keep it</h2>
+    <ul>
+      <li><strong>Enquiries</strong> (form messages, emails and voicemails): as long as we need them to respond to you and keep proper business records, normally no more than two years after our last contact, unless you become a client or the law requires us to keep them longer.</li>
+      <li><strong>Client records:</strong> for as long as our agreement with you and the law require.</li>
+      <li><strong>Chat messages:</strong> not stored by us (see <a href="#chat">section 4</a>).</li>
+      <li><strong>Technical logs:</strong> kept by our hosting provider for a short time, under its own policies.</li>
+    </ul>
+    <p>When we no longer need information, we delete it or make it anonymous.</p>
+
+    <h2 id="protect">9. How we protect it</h2>
+    <p>Our website uses encrypted connections (HTTPS). Access to personal information is limited to the people who need it for their work, and the accounts that hold it are protected. We choose service providers with strong security practices. No system is perfectly secure, but we take reasonable steps to protect your information, and we will notify you and the authorities as the law requires if a breach puts you at real risk of significant harm.</p>
+
+    <h2 id="training">10. Training and practice tools</h2>
+    <p>We sometimes invite people to use our online training or practice tools. If you use one, it saves your progress so that you can continue on another device. The progress is encrypted in your browser before it is saved, so we can’t read it on our servers. The tool may also email progress reports to you and the people running the program. We explain this when we invite you.</p>
+
+    <h2 id="rights">11. Your rights</h2>
+    <p>You can ask us to:</p>
+    <ul>
+      <li>tell you what personal information we hold about you and how we have used and shared it;</li>
+      <li>correct information that is wrong or incomplete;</li>
+      <li>delete your information, unless we must keep it by law; and</li>
+      <li>stop using your information, by withdrawing your consent.</li>
+    </ul>
+    <p>Email <a href="mailto:info@empyrealdata.com?subject=Privacy%20request">info@empyrealdata.com</a> with “Privacy request” in the subject line. We may need to confirm your identity first. We will reply within 30 days, and there is no charge.</p>
+    <p>If you are not satisfied with our answer, you can complain to the <a href="https://www.priv.gc.ca/" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada</a>.</p>
+
+    <h2 id="children">12. Children</h2>
+    <p>Our website and services are meant for businesses and adults. We don’t knowingly collect personal information from children. If you believe a child has sent us information, please contact us and we will delete it.</p>
+
+    <h2 id="links">13. Other websites</h2>
+    <p>Our site links to other websites, such as Google Maps for directions to our office. Those sites have their own privacy policies, and we aren’t responsible for how they handle your information.</p>
+
+    <h2 id="changes">14. Changes to this policy</h2>
+    <p>We may update this policy from time to time. We’ll post the new version on this page with a new “Last updated” date. If we make an important change to how we use your information, we will say so clearly on our website.</p>
+
+    <h2 id="contact">15. Contact our Privacy Officer</h2>
+    <p>Our Privacy Officer is responsible for how we handle personal information. For questions, requests or concerns, contact:</p>
+    <address>
+      <strong>Privacy Officer, Empyreal Data, Inc.</strong><br />
+      140 Finchdene Square, Unit 11<br />
+      Scarborough, ON M1X 1B1, Canada<br />
+      Email: <a href="mailto:info@empyrealdata.com?subject=Privacy">info@empyrealdata.com</a><br />
+      Phone: <a href="tel:+18002920528">1-800-292-0528</a>
+    </address>
+  </main>
+
+  <footer>
+    <div>© <span id="copyYear">2026</span> Empyreal Data, Inc. All rights reserved.</div>
+    <a href="/">www.empyrealdata.com</a>
+  </footer>
+  <script>document.getElementById('copyYear').textContent = new Date().getFullYear();</script>
+</body>
+</html>
