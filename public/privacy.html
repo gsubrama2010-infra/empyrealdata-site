@@ -86,6 +86,7 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
       color: #6f8aa8; font-size: 0.85rem;
     }
+    footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
   </style>
 </head>
 <body>
@@ -232,7 +233,11 @@
 
   <footer>
     <div>© <span id="copyYear">2026</span> Empyreal Data, Inc. All rights reserved.</div>
-    <a href="/">www.empyrealdata.com</a>
+    <nav aria-label="Legal">
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Use</a>
+      <a href="/">Home</a>
+    </nav>
   </footer>
   <script>document.getElementById('copyYear').textContent = new Date().getFullYear();</script>
 </body>
