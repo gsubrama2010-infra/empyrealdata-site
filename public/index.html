@@ -283,44 +283,6 @@
       background: rgba(0,212,255,0.06);
     }
 
-    /* ── METRICS STRIP ── */
-    .metrics {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      animation: fadeUp 0.8s 0.4s ease both;
-    }
-
-    .metric-item {
-      background: var(--bg);
-      padding: 2.5rem 2rem;
-      text-align: center;
-    }
-
-    .metric-num {
-      font-size: 2.5rem;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .metric-label {
-      margin-top: 0.35rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
     /* ── SERVICES ── */
     #services {
       position: relative;
@@ -936,26 +898,6 @@
   </div>
 </section>
 
-<!-- ── METRICS ── -->
-<div class="metrics reveal">
-  <div class="metric-item">
-    <div class="metric-num" data-target="500">0</div>
-    <div class="metric-label">Billion Events/Day</div>
-  </div>
-  <div class="metric-item">
-    <div class="metric-num" data-target="99.99">0</div>
-    <div class="metric-label">Pipeline Uptime %</div>
-  </div>
-  <div class="metric-item">
-    <div class="metric-num" data-target="10">0</div>
-    <div class="metric-label">ms P99 Latency</div>
-  </div>
-  <div class="metric-item">
-    <div class="metric-num" data-target="200">0</div>
-    <div class="metric-label">Enterprise Clients</div>
-  </div>
-</div>
-
 <!-- ── SERVICES ── -->
 <section id="services">
   <div class="section-label">What We Build</div>
@@ -1072,7 +1014,7 @@
 
 <!-- ── TECH STACK ── -->
 <section id="stack">
-  <div class="section-label reveal">Technology Partners</div>
+  <div class="section-label reveal">Technologies We Work With</div>
   <h2 class="section-title reveal" style="margin: 0 auto; text-align:center;">Built on the best <span>in the industry</span></h2>
 
   <div class="logos-scroll" style="margin-top:3rem;">
@@ -1453,32 +1395,6 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
   }, { threshold: 0.12 });
   reveals.forEach(el => observer.observe(el));
-
-  /* ── COUNTER ANIMATION ── */
-  function animateCounter(el) {
-    const target = parseFloat(el.dataset.target);
-    const isDecimal = String(target).includes('.');
-    const duration = REDUCED_MOTION ? 0 : 2000;
-    const start = performance.now();
-    function update(now) {
-      const t = duration ? Math.min((now - start) / duration, 1) : 1;
-      const ease = 1 - Math.pow(1 - t, 3);
-      const val = target * ease;
-      el.textContent = isDecimal ? val.toFixed(2) : Math.round(val).toLocaleString() + (target >= 100 ? '+' : '');
-      if (t < 1) requestAnimationFrame(update);
-    }
-    requestAnimationFrame(update);
-  }
-
-  const counterObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('[data-target]').forEach(animateCounter);
-        counterObserver.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.4 });
-  document.querySelectorAll('.metrics').forEach(m => counterObserver.observe(m));
 
   /* ── PIPELINE STEP CYCLE ── */
   const pipeIcons = document.querySelectorAll('.pipe-icon');
