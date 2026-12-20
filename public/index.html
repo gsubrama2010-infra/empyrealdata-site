@@ -882,17 +882,17 @@
       <span class="t-dot t-red"></span>
       <span class="t-dot t-yellow"></span>
       <span class="t-dot t-green"></span>
-      <span class="terminal-title">empyreal-pipeline v3.2.1</span>
+      <span class="terminal-title">empyreal-pipeline</span>
     </div>
     <div class="terminal-body" id="terminalBody">
       <span class="t-comment"># Initializing Empyreal Data pipeline...</span><br/>
-      <span class="t-cmd">$ </span><span class="t-path">empyreal</span> ingest <span class="t-path">--source</span>=kafka <span class="t-path">--batch-size</span>=<span class="t-num">50000</span><br/>
-      <span class="t-ok">✓</span> Connected to Kafka cluster (3 brokers)<br/>
-      <span class="t-ok">✓</span> Schema registry validated — <span class="t-num">142</span> schemas loaded<br/>
-      <span class="t-ok">✓</span> Streaming <span class="t-num">1.2M</span> events/sec → Spark cluster<br/>
+      <span class="t-cmd">$ </span><span class="t-path">empyreal</span> ingest <span class="t-path">--source</span>=kafka <span class="t-path">--mode</span>=streaming<br/>
+      <span class="t-ok">✓</span> Connected to Kafka cluster<br/>
+      <span class="t-ok">✓</span> Schemas validated against the registry<br/>
+      <span class="t-ok">✓</span> Events <span class="t-num">streaming</span> → Spark cluster<br/>
       <span class="t-cmd">$ </span><span class="t-path">empyreal</span> transform <span class="t-path">--engine</span>=dbt <span class="t-path">--env</span>=prod<br/>
-      <span class="t-ok">✓</span> <span class="t-num">87</span> models compiled, <span class="t-num">0</span> errors<br/>
-      <span class="t-ok">✓</span> Data freshness: <span class="t-num">99.97%</span> SLA achieved<br/>
+      <span class="t-ok">✓</span> All models compiled, <span class="t-num">no errors</span><br/>
+      <span class="t-ok">✓</span> Data quality checks <span class="t-num">passed</span><br/>
       <span class="t-cmd">$</span> <span class="t-cursor"></span>
     </div>
   </div>
