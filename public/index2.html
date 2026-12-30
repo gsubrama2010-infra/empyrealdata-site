@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empyreal Data — Data Engineering &amp; Cloud Data Platforms | Toronto</title>
+  <meta name="description" content="Empyreal Data designs and builds data pipelines, warehouses and cloud data platforms: real-time streaming, ELT automation, data observability and AI/ML data foundations. Based in Toronto, Canada." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://www.empyrealdata.com/" />
+  <meta name="theme-color" content="#030712" />
+
+  <!-- Link previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Empyreal Data" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:url" content="https://www.empyrealdata.com/index2.html" />
+  <meta property="og:title" content="Empyreal Data — Engineer the Future of Data" />
+  <meta property="og:description" content="Data pipelines, warehouses and cloud data platforms, built end to end. Talk to a data engineer." />
+  <meta property="og:image" content="https://www.empyrealdata.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Empyreal Data: Engineer the Future of Data" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://www.empyrealdata.com/#organization",
+    "name": "Empyreal Data",
+    "url": "https://www.empyrealdata.com/",
+    "logo": "https://www.empyrealdata.com/apple-touch-icon.png",
+    "image": "https://www.empyrealdata.com/og-image.png",
+    "description": "Data engineering and infrastructure: real-time pipelines, data warehouses and lakehouses, ETL/ELT automation, cloud data platforms, data observability and AI/ML data foundations.",
+    "email": "info@empyrealdata.com",
+    "telephone": "+1-800-292-0528",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "140 Finchdene Square, Unit 11",
+      "addressLocality": "Scarborough",
+      "addressRegion": "ON",
+      "postalCode": "M1X 1B1",
+      "addressCountry": "CA"
+    },
+    "knowsAbout": [
+      "Data engineering",
+      "Real-time data pipelines",
+      "Data warehouses and lakehouses",
+      "ETL and ELT automation",
+      "Cloud data platforms",
+      "Data observability",
+      "AI and ML data foundations"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/chat/chat.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #030712;
+      --bg-elev: #070f1f;
+      --surface: #0b1629;
+      --surface-2: #0f1d35;
+      --border: rgba(148, 197, 255, 0.12);
+      --border-strong: rgba(0, 212, 255, 0.34);
+      --cyan: #00d4ff;
+      --cyan-soft: rgba(0, 212, 255, 0.12);
+      --blue: #1d6bff;
+      --violet: #8b5cf6;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --text: #eef4fc;
+      --text-soft: #b8cae0;
+      --muted: #88a2c2;
+      --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max: 1220px;
+      --nav-h: 72px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 9999;
+      background: var(--cyan);
+      color: #030712;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: top 0.15s;
+    }
+    .skip-link:focus { top: 14px; }
+
+    /* Shared container */
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    /* Subtle architectural backdrop */
+    .page-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 520px at 14% -5%, rgba(29, 107, 255, 0.16), transparent 65%),
+        radial-gradient(760px 460px at 88% 8%, rgba(0, 212, 255, 0.11), transparent 62%),
+        radial-gradient(640px 460px at 52% 96%, rgba(139, 92, 246, 0.08), transparent 65%);
+    }
+
+    .grid-texture {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image:
+        linear-gradient(to right, rgba(148, 197, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 197, 255, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 10%, transparent 82%);
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 10%, transparent 82%);
+    }
+
+    /* ── HEADER / NAV ── */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(3, 7, 18, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .site-header.scrolled {
+      background: rgba(3, 7, 18, 0.9);
+      border-bottom-color: rgba(0, 212, 255, 0.16);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.55);
+      pointer-events: none;
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      flex: none;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      border-radius: 9px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.22);
+    }
+
+    .logo-mark svg { width: 100%; height: 100%; display: block; }
+
+    .logo-text {
+      font-family: var(--display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #fff;
+    }
+
+    .logo-text span { color: var(--cyan); }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      color: var(--text-soft);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: rgba(148, 197, 255, 0.08);
+    }
+
+    .nav-links a.active { color: var(--cyan); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.4rem 0.7rem;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-phone:hover {
+      color: var(--cyan);
+      background: rgba(0, 212, 255, 0.07);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.55rem 1.15rem;
+      border-radius: 9px;
+      box-shadow: 0 4px 18px rgba(0, 140, 255, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 6px 24px rgba(0, 212, 255, 0.34);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(11, 22, 41, 0.75);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .menu-toggle:hover { border-color: var(--border-strong); color: var(--cyan); }
+    .menu-toggle svg { width: 20px; height: 20px; }
+
+    /* Mobile drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background: rgba(5, 11, 24, 0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .mobile-drawer[hidden] { display: none; }
+    .mobile-drawer a {
+      text-decoration: none;
+      padding: 0.85rem 0.9rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      transition: background 0.15s, color 0.15s;
+    }
+    .mobile-drawer a:hover { background: rgba(0, 212, 255, 0.08); color: #fff; }
+    .mobile-drawer .drawer-cta {
+      margin-top: 0.6rem;
+      text-align: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      font-weight: 700;
+    }
+    .mobile-drawer .drawer-meta {
+      margin-top: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .mobile-drawer .drawer-meta a {
+      padding: 0;
+      font-size: 0.84rem;
+      color: var(--cyan);
+    }
+
+    main { position: relative; z-index: 1; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      padding: calc(var(--nav-h) + clamp(3rem, 7vh, 5.5rem)) 0 clamp(4rem, 8vh, 6rem);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2.25rem, 4.5vw, 4rem);
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(0, 212, 255, 0.07);
+      border: 1px solid rgba(0, 212, 255, 0.24);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1.5rem;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+
+    .hero-copy h1 {
+      font-family: var(--display);
+      font-size: clamp(2.65rem, 5.2vw, 4.55rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: #fff;
+    }
+
+    .gradient-text {
+      background: linear-gradient(125deg, #ffffff 0%, #7ce9ff 36%, #00d4ff 66%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      margin-top: 1.4rem;
+      font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+      color: var(--text-soft);
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 30px rgba(0, 145, 255, 0.32), 0 0 0 1px rgba(0, 212, 255, 0.15);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 12px 36px rgba(0, 212, 255, 0.38);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(11, 22, 41, 0.75);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.9rem 1.6rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: rgba(0, 212, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .hero-pillars {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.75rem;
+      list-style: none;
+    }
+
+    .hero-pillars li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-pillars svg {
+      width: 15px;
+      height: 15px;
+      color: var(--cyan);
+      flex: none;
+    }
+
+    /* ── HERO INTERACTIVE ARCHITECTURE STUDIO ── */
+    .arch-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(13, 25, 48, 0.92), rgba(7, 15, 31, 0.96));
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: var(--radius-lg);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        0 0 60px rgba(29, 107, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .arch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.15rem;
+      background: rgba(3, 7, 18, 0.55);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .arch-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .arch-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .arch-dots span:nth-child(1) { background: #ff5f57; }
+    .arch-dots span:nth-child(2) { background: #febc2e; }
+    .arch-dots span:nth-child(3) { background: #28c840; }
+
+    .arch-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(3, 7, 18, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+    }
+
+    .arch-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.36rem 0.72rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .arch-tab:hover { color: var(--text); }
+    .arch-tab[aria-selected="true"] {
+      background: rgba(0, 212, 255, 0.15);
+      color: var(--cyan);
+      box-shadow: inset 0 0 0 1px rgba(0, 212, 255, 0.3);
+    }
+
+    .arch-diagram {
+      padding: 1.5rem 1.35rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.08), transparent 70%);
+    }
+
+    .arch-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .arch-caption-title {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      letter-spacing: 0.03em;
+    }
+
+    .arch-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .arch-status i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      display: inline-block;
+    }
+
+    .flow-nodes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      position: relative;
+    }
+
+    .flow-node {
+      position: relative;
+      background: rgba(7, 15, 31, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 0.85rem;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+
+    .flow-node.is-highlight {
+      border-color: rgba(0, 212, 255, 0.45);
+      box-shadow: 0 0 24px rgba(0, 212, 255, 0.14);
+    }
+
+    .flow-node-role {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 0.35rem;
+    }
+
+    .flow-node-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .flow-node-sub {
+      margin-top: 0.25rem;
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .flow-connector {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .flow-track {
+      position: relative;
+      flex: 1;
+      height: 2px;
+      background: rgba(148, 197, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .flow-pulse {
+      position: absolute;
+      top: 0;
+      left: -35%;
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--cyan), #fff);
+      animation: streamSlide 2.6s linear infinite;
+    }
+
+    @keyframes streamSlide {
+      0% { left: -35%; }
+      100% { left: 100%; }
+    }
+
+    .arch-terminal {
+      padding: 1.15rem 1.35rem 1.3rem;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      line-height: 1.82;
+      background: rgba(4, 9, 20, 0.75);
+      min-height: 178px;
+    }
+
+    .t-comment { color: #6482a6; }
+    .t-cmd { color: var(--cyan); }
+    .t-arg { color: #a78bfa; }
+    .t-ok { color: var(--emerald); }
+    .t-key { color: var(--amber); }
+    .t-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      background: var(--cyan);
+      vertical-align: -2px;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── SECTION HEADERS ── */
+    section.band {
+      padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+    }
+
+    .band-alt {
+      background: linear-gradient(180deg, rgba(7, 15, 31, 0.72), rgba(7, 15, 31, 0.88));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .section-head.centered {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.85rem;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: var(--cyan);
+      opacity: 0.75;
+    }
+
+    .section-head.centered .eyebrow::before { display: none; }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(1.95rem, 3.8vw, 2.95rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #fff;
+      max-width: 640px;
+    }
+
+    .section-title span { color: var(--muted); }
+
+    .section-lead {
+      max-width: 460px;
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    /* ── SERVICES (CAPABILITIES) ── */
+    .filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: rgba(11, 22, 41, 0.65);
+      color: var(--text-soft);
+      font-family: var(--font);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: #fff;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: rgba(0, 212, 255, 0.14);
+      border-color: rgba(0, 212, 255, 0.45);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .service-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(13, 26, 48, 0.72), rgba(9, 18, 35, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      overflow: hidden;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .service-card[hidden] { display: none; }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx, 20%) var(--my, 0%), rgba(0, 212, 255, 0.11), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 212, 255, 0.34);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .service-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ic-cyan { background: rgba(0, 212, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.24); color: var(--cyan); }
+    .ic-blue { background: rgba(29, 107, 255, 0.12); border: 1px solid rgba(96, 165, 250, 0.28); color: #60a5fa; }
+    .ic-violet { background: rgba(139, 92, 246, 0.12); border: 1px solid rgba(167, 139, 250, 0.28); color: #a78bfa; }
+
+    .service-num {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .service-card h3 {
+      font-family: var(--display);
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #fff;
+      margin-bottom: 0.65rem;
+    }
+
+    .service-desc {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      line-height: 1.68;
+      flex: 1;
+    }
+
+    .service-tags {
+      margin-top: 1.5rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(148, 197, 255, 0.09);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.26rem 0.62rem;
+      border-radius: 6px;
+      background: rgba(0, 212, 255, 0.07);
+      border: 1px solid rgba(0, 212, 255, 0.16);
+      color: #8eeeff;
+    }
+
+    /* ── INTERACTIVE PIPELINE LIFECYCLE ── */
+    .pipeline-shell {
+      background: rgba(11, 22, 41, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 2.25rem);
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.75rem;
+      position: relative;
+    }
+
+    .pipe-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 1.15rem 0.75rem;
+      border-radius: var(--radius-md);
+      background: rgba(7, 15, 31, 0.7);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      font-family: var(--font);
+      transition: all 0.22s ease;
+      text-align: center;
+    }
+
+    .pipe-btn:hover {
+      border-color: rgba(0, 212, 255, 0.35);
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    .pipe-btn[aria-selected="true"] {
+      background: linear-gradient(180deg, rgba(0, 212, 255, 0.13), rgba(29, 107, 255, 0.08));
+      border-color: var(--cyan);
+      color: #fff;
+      box-shadow: 0 0 28px rgba(0, 212, 255, 0.18);
+    }
+
+    .pipe-step-num {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .pipe-btn[aria-selected="true"] .pipe-step-num { color: var(--cyan); }
+
+    .pipe-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 29, 53, 0.9);
+      border: 1px solid var(--border);
+      transition: border-color 0.22s, color 0.22s, background 0.22s;
+    }
+
+    .pipe-btn[aria-selected="true"] .pipe-icon-box {
+      border-color: rgba(0, 212, 255, 0.45);
+      color: var(--cyan);
+      background: rgba(0, 212, 255, 0.12);
+    }
+
+    .pipe-icon-box svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pipe-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .pipe-detail {
+      margin-top: 1.5rem;
+      padding: clamp(1.35rem, 2.5vw, 2rem);
+      border-radius: var(--radius-md);
+      background: rgba(4, 10, 22, 0.82);
+      border: 1px solid rgba(0, 212, 255, 0.16);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .pipe-detail-kicker {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      margin-bottom: 0.45rem;
+    }
+
+    .pipe-detail h3 {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+
+    .pipe-detail p {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      line-height: 1.68;
+    }
+
+    .pipe-detail-meta {
+      background: rgba(11, 22, 41, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .pipe-meta-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .pipe-practices {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .pipe-practices li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .pipe-practices li::before {
+      content: '›';
+      color: var(--cyan);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .pipe-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pipe-hint {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .pipe-toggle-auto {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-soft);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .pipe-toggle-auto:hover { border-color: var(--border-strong); color: var(--cyan); }
+
+    /* ── APPROACH (HOW AN ENGAGEMENT STARTS) ── */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .approach-card {
+      background: linear-gradient(180deg, rgba(11, 22, 41, 0.72), rgba(7, 15, 31, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative;
+    }
+
+    .approach-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.25);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-bottom: 1.25rem;
+    }
+
+    .approach-card h3 {
+      font-family: var(--display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+
+    .approach-card p {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      line-height: 1.68;
+    }
+
+    /* ── TECH STACK MATRIX ── */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .stack-col {
+      background: rgba(11, 22, 41, 0.68);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: border-color 0.25s;
+    }
+
+    .stack-col:hover { border-color: rgba(0, 212, 255, 0.28); }
+
+    .stack-cat {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(148, 197, 255, 0.1);
+    }
+
+    .stack-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .stack-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      padding: 0.42rem 0.55rem;
+      border-radius: 8px;
+      background: rgba(3, 7, 18, 0.45);
+      border: 1px solid rgba(148, 197, 255, 0.08);
+    }
+
+    .stack-item::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px rgba(0, 212, 255, 0.6);
+      flex: none;
+    }
+
+    .stack-note {
+      margin-top: 1.75rem;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* ── CTA / CONTACT ── */
+    #cta {
+      position: relative;
+      padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+    }
+
+    .cta-panel {
+      position: relative;
+      background: linear-gradient(145deg, rgba(13, 26, 48, 0.92), rgba(7, 15, 31, 0.96));
+      border: 1px solid rgba(0, 212, 255, 0.24);
+      border-radius: 24px;
+      padding: clamp(2rem, 4.5vw, 3.5rem);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.5),
+        0 0 70px rgba(29, 107, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .cta-panel::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.13), transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+
+    .cta-copy h2 {
+      font-family: var(--display);
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #fff;
+    }
+
+    .cta-copy > p {
+      margin-top: 1rem;
+      color: var(--text-soft);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      max-width: 500px;
+    }
+
+    .cta-form {
+      margin-top: 2rem;
+      display: flex;
+      gap: 0.7rem;
+      max-width: 490px;
+    }
+
+    .cta-input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(3, 7, 18, 0.75);
+      border: 1px solid rgba(148, 197, 255, 0.22);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      color: #fff;
+      font-family: var(--font);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-input::placeholder { color: var(--muted); }
+    .cta-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.14);
+    }
+
+    .cta-submit {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.9rem 1.5rem;
+      font-family: var(--font);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 24px rgba(0, 140, 255, 0.3);
+      transition: transform 0.2s, filter 0.2s, opacity 0.2s;
+    }
+
+    .cta-submit:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .cta-submit:disabled { cursor: default; }
+    .cta-submit:disabled:not(.is-sending):hover { transform: none; filter: none; }
+    .cta-submit.is-sending:disabled { opacity: 0.72; cursor: progress; }
+
+    .cta-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .cta-form-note {
+      margin-top: 0.85rem;
+      font-size: 0.88rem;
+      color: #fca5a5;
+    }
+    .cta-form-note.is-ok { color: var(--emerald); }
+    .cta-form-note:empty { display: none; }
+
+    .cta-privacy {
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .cta-privacy a { color: var(--cyan); text-decoration: none; }
+    .cta-privacy a:hover { text-decoration: underline; }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.95rem;
+      padding: 1.05rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: rgba(4, 10, 22, 0.72);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .contact-card:hover { border-color: rgba(0, 212, 255, 0.3); }
+
+    .contact-ic {
+      width: 38px;
+      height: 38px;
+      flex: none;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 212, 255, 0.09);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      color: var(--cyan);
+    }
+
+    .contact-ic svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-body { min-width: 0; flex: 1; }
+    .contact-k {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-v {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .contact-v a {
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.18s;
+    }
+    .contact-v a:hover { color: var(--cyan); }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: rgba(11, 22, 41, 0.8);
+      color: var(--text-soft);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 0.24rem 0.55rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.18s, color 0.18s;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--cyan); }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+      background: rgba(2, 5, 13, 0.85);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-address {
+      font-style: normal;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.65rem;
+    }
+
+    .footer-address a,
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.18s;
+    }
+
+    .footer-address a:hover,
+    .footer-links a:hover { color: var(--cyan); }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1080px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stack-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .pipeline-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .pipe-detail { grid-template-columns: 1fr; }
+      .cta-grid { grid-template-columns: 1fr; }
+      .nav-phone { display: none; }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .approach-grid { grid-template-columns: 1fr; }
+      .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .flow-nodes { grid-template-columns: 1fr; }
+      .pipeline-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stack-grid { grid-template-columns: 1fr; }
+      .cta-form { flex-direction: column; }
+      .cta-submit { width: 100%; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-secondary { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<div class="page-backdrop" aria-hidden="true"></div>
+<div class="grid-texture" aria-hidden="true"></div>
+
+<!-- ── HEADER ── -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo" aria-label="Empyreal Data home">
+      <div class="logo-mark">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="url(#lg-nav)"/>
+          <path d="M8 18L14 12L20 18L26 12" stroke="#00d4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 24L14 18L20 24L26 18" stroke="rgba(0,212,255,0.42)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="26" cy="12" r="3" fill="#00d4ff"/>
+          <defs>
+            <linearGradient id="lg-nav" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0b1a30"/>
+              <stop offset="1" stop-color="#060d18"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-text">Empyreal<span>Data</span></span>
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pipeline">How It Works</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#stack">Stack</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <a href="tel:+18002920528" class="nav-phone" aria-label="Call 1-800-292-0528">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        1-800-292-0528
+      </a>
+      <a href="#cta" class="nav-cta">Talk to an Engineer</a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+        <svg id="menuIconOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="menuIconClose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+
+<nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" hidden>
+  <a href="#services">Services</a>
+  <a href="#pipeline">How It Works</a>
+  <a href="#approach">Approach</a>
+  <a href="#stack">Technologies</a>
+  <a href="#cta" class="drawer-cta">Talk to an Engineer</a>
+  <div class="drawer-meta">
+    <a href="tel:+18002920528">1-800-292-0528</a>
+    <a href="mailto:info@empyrealdata.com">info@empyrealdata.com</a>
+  </div>
+</nav>
+
+<main id="main">
+  <!-- ── HERO ── -->
+  <section id="hero" aria-labelledby="hero-heading">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Toronto · Data Engineering &amp; Infrastructure
+        </div>
+        <h1 id="hero-heading">
+          Engineer the<br />
+          <span class="gradient-text">Future of Data</span>
+        </h1>
+        <p class="hero-sub">
+          We design and build the pipelines, warehouses, and cloud data platforms that transform raw data into your most dependable operational and analytical asset.
+        </p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn-primary">
+            Talk to a Data Engineer
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#services" class="btn-secondary">
+            Explore Services
+          </a>
+        </div>
+        <ul class="hero-pillars" aria-label="Core principles">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            End-to-end delivery
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            AWS, GCP &amp; Azure
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Direct engineering conversations
+          </li>
+        </ul>
+      </div>
+
+      <!-- Interactive Architecture Blueprint -->
+      <div class="arch-card" aria-label="Interactive sample data architecture">
+        <div class="arch-top">
+          <div class="arch-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="arch-tabs" role="tablist" aria-label="Architecture pattern">
+            <button type="button" class="arch-tab" role="tab" aria-selected="true" data-arch="streaming">Streaming</button>
+            <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="lakehouse">Lakehouse</button>
+            <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="ml">AI / ML</button>
+          </div>
+        </div>
+
+        <div class="arch-diagram">
+          <div class="arch-caption">
+            <span class="arch-caption-title" id="archTitle">sample-architecture // real-time-streaming</span>
+            <span class="arch-status"><i></i><span id="archBadge">streaming</span></span>
+          </div>
+
+          <div class="flow-nodes" id="archNodes">
+            <div class="flow-node is-highlight">
+              <div class="flow-node-role">01 · Ingest</div>
+              <div class="flow-node-name">Apache Kafka</div>
+              <div class="flow-node-sub">Event capture &amp; schema validation</div>
+            </div>
+            <div class="flow-node">
+              <div class="flow-node-role">02 · Process</div>
+              <div class="flow-node-name">Flink / Spark</div>
+              <div class="flow-node-sub">Stateful stream transformation</div>
+            </div>
+            <div class="flow-node">
+              <div class="flow-node-role">03 · Serve</div>
+              <div class="flow-node-name">Lakehouse &amp; dbt</div>
+              <div class="flow-node-sub">Tested, analytics-ready tables</div>
+            </div>
+          </div>
+
+          <div class="flow-connector" aria-hidden="true">
+            <span id="archFlowStart">event sources</span>
+            <div class="flow-track"><div class="flow-pulse"></div></div>
+            <span id="archFlowEnd">gold layer</span>
+          </div>
+        </div>
+
+        <div class="arch-terminal" id="archTerminal" aria-live="polite">
+          <span class="t-comment"># Sample pipeline blueprint (figure-free illustration)</span><br />
+          <span class="t-cmd">$ </span>empyreal ingest <span class="t-arg">--source</span>=kafka <span class="t-arg">--mode</span>=streaming<br />
+          <span class="t-ok">✓</span> Connected to Kafka cluster &amp; schema registry<br />
+          <span class="t-ok">✓</span> Events <span class="t-key">streaming</span> → Spark / Flink consumers<br />
+          <span class="t-cmd">$ </span>empyreal transform <span class="t-arg">--engine</span>=dbt <span class="t-arg">--env</span>=prod<br />
+          <span class="t-ok">✓</span> Models compiled &amp; data quality checks <span class="t-key">passed</span><br />
+          <span class="t-cmd">$</span> <span class="t-cursor"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ── -->
+  <section id="services" class="band" aria-labelledby="services-heading">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">What We Build</div>
+          <h2 class="section-title" id="services-heading">End-to-end data engineering, <span>at any scale</span></h2>
+        </div>
+        <p class="section-lead">
+          From event streaming and cloud lakehouses to observability and ML foundations — engineered for reliability, clear ownership, and long-term maintainability.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal" role="group" aria-label="Filter capabilities">
+        <button type="button" class="filter-btn" aria-pressed="true" data-filter="all">All Capabilities</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-filter="pipelines">Pipelines &amp; Storage</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-filter="platform">Cloud &amp; Quality</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-filter="ai">AI / ML</button>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal" data-cat="pipelines">
+          <div class="service-top">
+            <div class="service-icon ic-cyan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg>
+            </div>
+            <span class="service-num">01</span>
+          </div>
+          <h3>Real-Time Pipelines</h3>
+          <p class="service-desc">Stream processing architectures designed for high-volume event workloads with low latency, schema governance, and fault-tolerant delivery.</p>
+          <div class="service-tags">
+            <span class="tag">Apache Kafka</span>
+            <span class="tag">Apache Flink</span>
+            <span class="tag">Spark Streaming</span>
+          </div>
+        </article>
+
+        <article class="service-card reveal" data-cat="pipelines">
+          <div class="service-top">
+            <div class="service-icon ic-blue">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+            </div>
+            <span class="service-num">02</span>
+          </div>
+          <h3>Data Warehouse &amp; Lakehouse</h3>
+          <p class="service-desc">Modern cloud-native storage architectures — structured cleanly from raw lake ingestion through curated, analytics-ready gold tables.</p>
+          <div class="service-tags">
+            <span class="tag">Snowflake</span>
+            <span class="tag">Databricks</span>
+            <span class="tag">Delta Lake</span>
+          </div>
+        </article>
+
+        <article class="service-card reveal" data-cat="pipelines">
+          <div class="service-top">
+            <div class="service-icon ic-violet">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+            </div>
+            <span class="service-num">03</span>
+          </div>
+          <h3>ETL / ELT Automation</h3>
+          <p class="service-desc">Reliable, observable data transformation workflows with modular SQL models, full lineage tracking, automated tests, and CI/CD pipelines.</p>
+          <div class="service-tags">
+            <span class="tag">dbt</span>
+            <span class="tag">Airflow</span>
+            <span class="tag">Prefect</span>
+          </div>
+        </article>
+
+        <article class="service-card reveal" data-cat="platform">
+          <div class="service-top">
+            <div class="service-icon ic-cyan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </div>
+            <span class="service-num">04</span>
+          </div>
+          <h3>Cloud Data Platform</h3>
+          <p class="service-desc">Infrastructure-as-code data platforms on AWS, Google Cloud, or Azure — built to be scalable, secure, and cost-conscious from day one.</p>
+          <div class="service-tags">
+            <span class="tag">AWS</span>
+            <span class="tag">Google Cloud</span>
+            <span class="tag">Azure</span>
+            <span class="tag">Terraform</span>
+          </div>
+        </article>
+
+        <article class="service-card reveal" data-cat="platform">
+          <div class="service-top">
+            <div class="service-icon ic-blue">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>
+            </div>
+            <span class="service-num">05</span>
+          </div>
+          <h3>Data Observability</h3>
+          <p class="service-desc">End-to-end data quality monitoring, anomaly detection, and lineage visibility to catch broken schemas and stale feeds before stakeholders do.</p>
+          <div class="service-tags">
+            <span class="tag">Monte Carlo</span>
+            <span class="tag">Great Expectations</span>
+            <span class="tag">OpenLineage</span>
+          </div>
+        </article>
+
+        <article class="service-card reveal" data-cat="ai">
+          <div class="service-top">
+            <div class="service-icon ic-violet">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M12 9a4.17 4.17 0 0 1-3 4"/><path d="M16 8V5a2 2 0 0 1 2-2"/><path d="M6 18a4 4 0 0 1-2-7.465"/><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"/><path d="M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518"/><circle cx="16" cy="13" r="0.6" fill="currentColor"/><circle cx="18" cy="3" r="0.6" fill="currentColor"/><circle cx="20" cy="21" r="0.6" fill="currentColor"/><circle cx="20" cy="8" r="0.6" fill="currentColor"/></svg>
+            </div>
+            <span class="service-num">06</span>
+          </div>
+          <h3>AI / ML Data Foundation</h3>
+          <p class="service-desc">Feature stores, reproducible training pipelines, and vector databases purpose-built for production machine learning and AI applications.</p>
+          <div class="service-tags">
+            <span class="tag">Feast</span>
+            <span class="tag">MLflow</span>
+            <span class="tag">Pinecone</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTERACTIVE PIPELINE LIFECYCLE ── -->
+  <section id="pipeline" class="band band-alt" aria-labelledby="pipeline-heading">
+    <div class="wrap">
+      <div class="section-head centered reveal">
+        <div class="eyebrow">How It Works</div>
+        <h2 class="section-title" id="pipeline-heading">Your data, <span>end to end</span></h2>
+        <p class="section-lead">Select any stage to inspect how we engineer reliability across the full data lifecycle.</p>
+      </div>
+
+      <div class="pipeline-shell reveal">
+        <div class="pipeline-steps" role="tablist" aria-label="Data lifecycle stages">
+          <button type="button" class="pipe-btn" role="tab" aria-selected="true" data-stage="0">
+            <span class="pipe-step-num">01</span>
+            <span class="pipe-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/></svg></span>
+            <span class="pipe-label">Ingest</span>
+          </button>
+
+          <button type="button" class="pipe-btn" role="tab" aria-selected="false" data-stage="1">
+            <span class="pipe-step-num">02</span>
+            <span class="pipe-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg></span>
+            <span class="pipe-label">Transform</span>
+          </button>
+
+          <button type="button" class="pipe-btn" role="tab" aria-selected="false" data-stage="2">
+            <span class="pipe-step-num">03</span>
+            <span class="pipe-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></span>
+            <span class="pipe-label">Store</span>
+          </button>
+
+          <button type="button" class="pipe-btn" role="tab" aria-selected="false" data-stage="3">
+            <span class="pipe-step-num">04</span>
+            <span class="pipe-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span>
+            <span class="pipe-label">Monitor</span>
+          </button>
+
+          <button type="button" class="pipe-btn" role="tab" aria-selected="false" data-stage="4">
+            <span class="pipe-step-num">05</span>
+            <span class="pipe-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+            <span class="pipe-label">Serve</span>
+          </button>
+
+          <button type="button" class="pipe-btn" role="tab" aria-selected="false" data-stage="5">
+            <span class="pipe-step-num">06</span>
+            <span class="pipe-icon-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg></span>
+            <span class="pipe-label">Scale</span>
+          </button>
+        </div>
+
+        <div class="pipe-detail" id="pipeDetail" role="tabpanel" aria-live="polite">
+          <div>
+            <div class="pipe-detail-kicker" id="pipeKicker">Stage 01 of 06 · Ingest</div>
+            <h3 id="pipeTitle">Capture data reliably from every source</h3>
+            <p id="pipeDesc">Connect operational databases, event streams, SaaS APIs, and flat files with schema validation, idempotent retries, and clear partitioning from the first hop.</p>
+          </div>
+          <div class="pipe-detail-meta">
+            <div class="pipe-meta-label">Engineering Focus</div>
+            <ul class="pipe-practices" id="pipePractices">
+              <li>Change-data capture &amp; event streaming</li>
+              <li>Schema validation &amp; dead-letter handling</li>
+              <li>Reproducible backfills without duplicates</li>
+            </ul>
+            <div class="pipe-tools" id="pipeTools">
+              <span class="tag">Apache Kafka</span>
+              <span class="tag">Spark Streaming</span>
+              <span class="tag">Airflow</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipe-hint">
+          <span>Click any stage above to inspect it in detail.</span>
+          <button type="button" class="pipe-toggle-auto" id="pipeAutoBtn" aria-pressed="true">Auto-cycle: On</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── APPROACH ── -->
+  <section id="approach" class="band" aria-labelledby="approach-heading">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Working With Us</div>
+          <h2 class="section-title" id="approach-heading">Straightforward engineering, <span>no sales script</span></h2>
+        </div>
+        <p class="section-lead">
+          You talk directly to the engineers designing and building the platform — from the first architecture discussion through production handover.
+        </p>
+      </div>
+
+      <div class="approach-grid">
+        <div class="approach-card reveal">
+          <div class="approach-step">01</div>
+          <h3>Honest Architecture Review</h3>
+          <p>Start with a direct conversation with a data engineer about your current systems, pain points, and goals — no slide-deck pitch.</p>
+        </div>
+
+        <div class="approach-card reveal">
+          <div class="approach-step">02</div>
+          <h3>Pragmatic Platform Design</h3>
+          <p>We choose proven tools that fit your cloud environment and team skills, designing for maintainability, security, and sensible cloud spend.</p>
+        </div>
+
+        <div class="approach-card reveal">
+          <div class="approach-step">03</div>
+          <h3>Production Build &amp; Handover</h3>
+          <p>Infrastructure as code, automated tests, observability, and clear documentation so your team owns a platform it can confidently operate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TECH STACK ── -->
+  <section id="stack" class="band band-alt" aria-labelledby="stack-heading">
+    <div class="wrap">
+      <div class="section-head centered reveal">
+        <div class="eyebrow">Technologies We Work With</div>
+        <h2 class="section-title" id="stack-heading">Built on proven tools <span>across the modern data stack</span></h2>
+        <p class="section-lead">We work across open-source and cloud-native ecosystems to fit the stack you already run — or help you modernize it cleanly.</p>
+      </div>
+
+      <div class="stack-grid reveal">
+        <div class="stack-col">
+          <div class="stack-cat">Streaming &amp; Compute</div>
+          <ul class="stack-list">
+            <li class="stack-item">Apache Kafka</li>
+            <li class="stack-item">Apache Flink</li>
+            <li class="stack-item">Apache Spark</li>
+          </ul>
+        </div>
+
+        <div class="stack-col">
+          <div class="stack-cat">Warehouse &amp; Lakehouse</div>
+          <ul class="stack-list">
+            <li class="stack-item">Snowflake</li>
+            <li class="stack-item">Databricks</li>
+            <li class="stack-item">Delta Lake</li>
+          </ul>
+        </div>
+
+        <div class="stack-col">
+          <div class="stack-cat">Transform &amp; Orchestrate</div>
+          <ul class="stack-list">
+            <li class="stack-item">dbt</li>
+            <li class="stack-item">Airflow</li>
+            <li class="stack-item">Prefect</li>
+          </ul>
+        </div>
+
+        <div class="stack-col">
+          <div class="stack-cat">Cloud &amp; IaC</div>
+          <ul class="stack-list">
+            <li class="stack-item">AWS</li>
+            <li class="stack-item">Google Cloud</li>
+            <li class="stack-item">Azure</li>
+            <li class="stack-item">Terraform</li>
+          </ul>
+        </div>
+
+        <div class="stack-col">
+          <div class="stack-cat">Quality &amp; AI / ML</div>
+          <ul class="stack-list">
+            <li class="stack-item">Monte Carlo</li>
+            <li class="stack-item">Great Expectations</li>
+            <li class="stack-item">OpenLineage</li>
+            <li class="stack-item">Feast &amp; MLflow</li>
+            <li class="stack-item">Pinecone</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="stack-note reveal">Already invested in specific cloud or data tooling? We integrate cleanly with your existing environment.</p>
+    </div>
+  </section>
+
+  <!-- ── CTA / CONTACT ── -->
+  <section id="cta" aria-labelledby="cta-heading">
+    <div class="wrap">
+      <div class="cta-panel reveal">
+        <div class="cta-grid">
+          <div class="cta-copy">
+            <div class="eyebrow">Get Started</div>
+            <h2 id="cta-heading">Start building your<br /><span class="gradient-text">data foundation today</span></h2>
+            <p>Talk to a data engineer. No sales pitch — just an honest conversation about your architecture.</p>
+
+            <form class="cta-form" id="contactForm" novalidate>
+              <input
+                type="email"
+                name="email"
+                class="cta-input"
+                placeholder="your@company.com"
+                aria-label="Your work email"
+                autocomplete="email"
+                maxlength="254"
+                required
+              />
+              <input type="text" name="website" class="cta-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <button type="submit" class="cta-submit">Get in Touch →</button>
+            </form>
+            <p class="cta-form-note" id="formNote" role="status" aria-live="polite"></p>
+            <p class="cta-privacy">We use your email only to reply to you. <a href="/privacy">Privacy policy</a></p>
+          </div>
+
+          <div class="contact-cards" aria-label="Direct contact details">
+            <div class="contact-card">
+              <div class="contact-ic">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-body">
+                <div class="contact-k">Phone (Toll-Free)</div>
+                <div class="contact-v">
+                  <a href="tel:+18002920528">1-800-292-0528</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-ic">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div class="contact-body">
+                <div class="contact-k">Email</div>
+                <div class="contact-v">
+                  <a href="mailto:info@empyrealdata.com">info@empyrealdata.com</a>
+                  <button type="button" class="copy-btn" id="copyEmailBtn" aria-label="Copy email address">Copy</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-ic">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="contact-body">
+                <div class="contact-k">Office</div>
+                <div class="contact-v">
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=140+Finchdene+Square+Unit+11+Scarborough+ON+M1X+1B1" target="_blank" rel="noopener">
+                    140 Finchdene Square, Unit 11, Scarborough, ON&nbsp;M1X&nbsp;1B1
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="wrap footer-inner">
+    <div>© <span id="copyYear">2026</span> Empyreal Data, Inc. All rights reserved.</div>
+    <address class="footer-address">
+      <a href="tel:+18002920528">1-800-292-0528</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:info@empyrealdata.com">info@empyrealdata.com</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=140+Finchdene+Square+Unit+11+Scarborough+ON+M1X+1B1" target="_blank" rel="noopener">Scarborough, ON</a>
+    </address>
+    <div class="footer-links">
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE_POINTER = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ── FOOTER YEAR ── */
+  const copyYear = document.getElementById('copyYear');
+  if (copyYear) copyYear.textContent = new Date().getFullYear();
+
+  /* ── HEADER SCROLL + PROGRESS + SCROLLSPY ── */
+  const header = document.getElementById('siteHeader');
+  const progress = document.getElementById('scrollProgress');
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+  const sections = navLinks
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  function onScroll() {
+    const y = window.scrollY || 0;
+    header.classList.toggle('scrolled', y > 24);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress && max > 0) {
+      progress.style.width = `${Math.min(100, Math.max(0, (y / max) * 100))}%`;
+    }
+    let current = '';
+    for (const sec of sections) {
+      if (y + 140 >= sec.offsetTop) current = `#${sec.id}`;
+    }
+    for (const a of navLinks) {
+      a.classList.toggle('active', a.getAttribute('href') === current);
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ── MOBILE MENU ── */
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const iconOpen = document.getElementById('menuIconOpen');
+  const iconClose = document.getElementById('menuIconClose');
+
+  function setDrawer(open) {
+    mobileDrawer.hidden = !open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    iconOpen.hidden = open;
+    iconClose.hidden = !open;
+  }
+
+  menuToggle.addEventListener('click', () => setDrawer(mobileDrawer.hidden));
+  mobileDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !mobileDrawer.hidden) {
+      setDrawer(false);
+      menuToggle.focus();
+    }
+  });
+
+  /* ── HERO ARCHITECTURE INSPECTOR ── */
+  const ARCH_PRESETS = {
+    streaming: {
+      title: 'sample-architecture // real-time-streaming',
+      badge: 'streaming',
+      flowStart: 'event sources',
+      flowEnd: 'gold layer',
+      nodes: [
+        { role: '01 · Ingest', name: 'Apache Kafka', sub: 'Event capture & schema validation' },
+        { role: '02 · Process', name: 'Flink / Spark', sub: 'Stateful stream transformation' },
+        { role: '03 · Serve', name: 'Lakehouse & dbt', sub: 'Tested, analytics-ready tables' },
+      ],
+      terminal: [
+        '<span class="t-comment"># Sample streaming blueprint (figure-free illustration)</span>',
+        '<span class="t-cmd">$ </span>empyreal ingest <span class="t-arg">--source</span>=kafka <span class="t-arg">--mode</span>=streaming',
+        '<span class="t-ok">✓</span> Connected to Kafka cluster &amp; schema registry',
+        '<span class="t-ok">✓</span> Events <span class="t-key">streaming</span> → Spark / Flink consumers',
+        '<span class="t-cmd">$ </span>empyreal transform <span class="t-arg">--engine</span>=dbt <span class="t-arg">--env</span>=prod',
+        '<span class="t-ok">✓</span> Models compiled &amp; data quality checks <span class="t-key">passed</span>',
+        '<span class="t-cmd">$</span> <span class="t-cursor"></span>',
+      ].join('<br />'),
+    },
+    lakehouse: {
+      title: 'sample-architecture // cloud-lakehouse',
+      badge: 'synced',
+      flowStart: 'raw landing',
+      flowEnd: 'bi & analytics',
+      nodes: [
+        { role: '01 · Orchestrate', name: 'Airflow / Prefect', sub: 'Scheduled & event-driven runs' },
+        { role: '02 · Curate', name: 'Snowflake / Delta', sub: 'Bronze → Silver → Gold layers' },
+        { role: '03 · Verify', name: 'Observability', sub: 'Freshness, schema &amp; lineage checks' },
+      ],
+      terminal: [
+        '<span class="t-comment"># Sample warehouse &amp; lakehouse blueprint</span>',
+        '<span class="t-cmd">$ </span>terraform apply <span class="t-arg">-target</span>=module.data_platform',
+        '<span class="t-ok">✓</span> Cloud storage, IAM &amp; warehouse roles provisioned',
+        '<span class="t-cmd">$ </span>dbt build <span class="t-arg">--select</span>=tag:gold <span class="t-arg">--target</span>=prod',
+        '<span class="t-ok">✓</span> Incremental models updated with <span class="t-key">no errors</span>',
+        '<span class="t-ok">✓</span> OpenLineage metadata &amp; freshness checks <span class="t-key">verified</span>',
+        '<span class="t-cmd">$</span> <span class="t-cursor"></span>',
+      ].join('<br />'),
+    },
+    ml: {
+      title: 'sample-architecture // ai-ml-foundation',
+      badge: 'ready',
+      flowStart: 'curated tables',
+      flowEnd: 'serving & rag',
+      nodes: [
+        { role: '01 · Features', name: 'Feast', sub: 'Offline training &amp; online serving' },
+        { role: '02 · Track', name: 'MLflow', sub: 'Experiment &amp; model registry' },
+        { role: '03 · Retrieve', name: 'Pinecone', sub: 'Indexed embeddings for AI apps' },
+      ],
+      terminal: [
+        '<span class="t-comment"># Sample AI / ML data foundation blueprint</span>',
+        '<span class="t-cmd">$ </span>feast materialize-incremental <span class="t-arg">--env</span>=prod',
+        '<span class="t-ok">✓</span> Point-in-time feature views synced to online store',
+        '<span class="t-cmd">$ </span>empyreal index <span class="t-arg">--target</span>=pinecone <span class="t-arg">--validate</span>',
+        '<span class="t-ok">✓</span> Embeddings refreshed &amp; tracked in <span class="t-key">MLflow</span>',
+        '<span class="t-ok">✓</span> Feature drift &amp; quality monitors <span class="t-key">active</span>',
+        '<span class="t-cmd">$</span> <span class="t-cursor"></span>',
+      ].join('<br />'),
+    },
+  };
+
+  const archTabs = Array.from(document.querySelectorAll('.arch-tab'));
+  const archTitle = document.getElementById('archTitle');
+  const archBadge = document.getElementById('archBadge');
+  const archNodes = document.getElementById('archNodes');
+  const archFlowStart = document.getElementById('archFlowStart');
+  const archFlowEnd = document.getElementById('archFlowEnd');
+  const archTerminal = document.getElementById('archTerminal');
+
+  let activeNodeIdx = 0;
+
+  function renderArch(key) {
+    const data = ARCH_PRESETS[key];
+    if (!data) return;
+    archTabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.arch === key)));
+    archTitle.textContent = data.title;
+    archBadge.textContent = data.badge;
+    archFlowStart.textContent = data.flowStart;
+    archFlowEnd.textContent = data.flowEnd;
+    archNodes.innerHTML = data.nodes
+      .map(
+        (n, i) => `
+        <div class="flow-node${i === 0 ? ' is-highlight' : ''}">
+          <div class="flow-node-role">${n.role}</div>
+          <div class="flow-node-name">${n.name}</div>
+          <div class="flow-node-sub">${n.sub}</div>
+        </div>`
+      )
+      .join('');
+    archTerminal.innerHTML = data.terminal;
+    activeNodeIdx = 0;
+  }
+
+  archTabs.forEach((tab) => {
+    tab.addEventListener('click', () => renderArch(tab.dataset.arch));
+  });
+
+  if (!REDUCED_MOTION) {
+    setInterval(() => {
+      const nodes = archNodes.querySelectorAll('.flow-node');
+      if (!nodes.length) return;
+      nodes.forEach((n) => n.classList.remove('is-highlight'));
+      activeNodeIdx = (activeNodeIdx + 1) % nodes.length;
+      nodes[activeNodeIdx].classList.add('is-highlight');
+    }, 1800);
+  }
+
+  /* ── SERVICES FILTER + SUBTLE CARD SPOTLIGHT ── */
+  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  const serviceCards = Array.from(document.querySelectorAll('.service-card'));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      serviceCards.forEach((card) => {
+        const show = filter === 'all' || card.dataset.cat === filter;
+        card.hidden = !show;
+        if (show) card.classList.add('visible');
+      });
+    });
+  });
+
+  if (FINE_POINTER && !REDUCED_MOTION) {
+    serviceCards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
+  /* ── INTERACTIVE PIPELINE LIFECYCLE ── */
+  const STAGES = [
+    {
+      kicker: 'Stage 01 of 06 · Ingest',
+      title: 'Capture data reliably from every source',
+      desc: 'Connect operational databases, event streams, SaaS APIs, and flat files with schema validation, idempotent retries, and clear partitioning from the first hop.',
+      practices: [
+        'Change-data capture & event streaming',
+        'Schema validation & dead-letter handling',
+        'Reproducible backfills without duplicates',
+      ],
+      tools: ['Apache Kafka', 'Spark Streaming', 'Airflow'],
+    },
+    {
+      kicker: 'Stage 02 of 06 · Transform',
+      title: 'Turn raw feeds into clean, tested models',
+      desc: 'Build version-controlled SQL and streaming transformations with automated data tests, CI/CD checks, and transparent column-level lineage.',
+      practices: [
+        'Modular dbt models & incremental builds',
+        'Stateful stream enrichment & windowing',
+        'Automated unit & contract testing in CI',
+      ],
+      tools: ['dbt', 'Apache Flink', 'Prefect'],
+    },
+    {
+      kicker: 'Stage 03 of 06 · Store',
+      title: 'Organize cloud storage for speed and clarity',
+      desc: 'Design cloud warehouses and lakehouses with clear bronze, silver, and gold layers — balancing query performance, governance, and storage cost.',
+      practices: [
+        'Medallion lakehouse & warehouse modeling',
+        'Partitioning, clustering & lifecycle policies',
+        'Role-based access controls & auditability',
+      ],
+      tools: ['Snowflake', 'Databricks', 'Delta Lake'],
+    },
+    {
+      kicker: 'Stage 04 of 06 · Monitor',
+      title: 'Catch data incidents before stakeholders do',
+      desc: 'Instrument freshness, volume, distribution, and schema checks across pipelines so anomalies surface immediately with root-cause lineage.',
+      practices: [
+        'Automated freshness & volume anomaly alerts',
+        'End-to-end OpenLineage impact tracing',
+        'Actionable runbooks & clear ownership',
+      ],
+      tools: ['Monte Carlo', 'Great Expectations', 'OpenLineage'],
+    },
+    {
+      kicker: 'Stage 05 of 06 · Serve',
+      title: 'Deliver trusted data to BI, products, and AI',
+      desc: 'Expose curated tables, semantic layers, feature stores, and vector indexes so analytics teams, customer-facing apps, and ML models share one source of truth.',
+      practices: [
+        'Analytics-ready marts & consistent metrics',
+        'Online & offline ML feature serving',
+        'Vector indexing for AI & retrieval workflows',
+      ],
+      tools: ['Snowflake', 'Feast', 'Pinecone'],
+    },
+    {
+      kicker: 'Stage 06 of 06 · Scale',
+      title: 'Grow cleanly with infrastructure as code',
+      desc: 'Automate provisioning, environments, and cost controls across AWS, Google Cloud, or Azure so adding new sources and workloads stays predictable.',
+      practices: [
+        'Repeatable Terraform infrastructure modules',
+        'Environment isolation (dev, staging, prod)',
+        'Compute autoscaling & cost observability',
+      ],
+      tools: ['AWS', 'Google Cloud', 'Azure', 'Terraform'],
+    },
+  ];
+
+  const pipeBtns = Array.from(document.querySelectorAll('.pipe-btn'));
+  const pipeKicker = document.getElementById('pipeKicker');
+  const pipeTitle = document.getElementById('pipeTitle');
+  const pipeDesc = document.getElementById('pipeDesc');
+  const pipePractices = document.getElementById('pipePractices');
+  const pipeTools = document.getElementById('pipeTools');
+  const pipeAutoBtn = document.getElementById('pipeAutoBtn');
+
+  let currentStage = 0;
+  let autoCycle = !REDUCED_MOTION;
+  let cycleTimer = null;
+
+  function selectStage(idx) {
+    currentStage = idx;
+    const s = STAGES[idx];
+    pipeBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === idx)));
+    pipeKicker.textContent = s.kicker;
+    pipeTitle.textContent = s.title;
+    pipeDesc.textContent = s.desc;
+    pipePractices.textContent = '';
+    for (const p of s.practices) {
+      const li = document.createElement('li');
+      li.textContent = p;
+      pipePractices.append(li);
+    }
+    pipeTools.textContent = '';
+    for (const t of s.tools) {
+      const span = document.createElement('span');
+      span.className = 'tag';
+      span.textContent = t;
+      pipeTools.append(span);
+    }
+  }
+
+  function syncAutoBtn() {
+    pipeAutoBtn.setAttribute('aria-pressed', String(autoCycle));
+    pipeAutoBtn.textContent = autoCycle ? 'Auto-cycle: On' : 'Auto-cycle: Off';
+  }
+
+  function startCycle() {
+    clearInterval(cycleTimer);
+    if (!autoCycle) return;
+    cycleTimer = setInterval(() => {
+      selectStage((currentStage + 1) % STAGES.length);
+    }, 4500);
+  }
+
+  pipeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      autoCycle = false;
+      clearInterval(cycleTimer);
+      syncAutoBtn();
+      selectStage(Number(btn.dataset.stage));
+    });
+  });
+
+  pipeAutoBtn.addEventListener('click', () => {
+    autoCycle = !autoCycle;
+    syncAutoBtn();
+    if (autoCycle) startCycle();
+    else clearInterval(cycleTimer);
+  });
+
+  syncAutoBtn();
+  startCycle();
+
+  /* ── SCROLL REVEAL ── */
+  const reveals = document.querySelectorAll('.reveal');
+  if (REDUCED_MOTION || !('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('visible'));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    reveals.forEach((el) => io.observe(el));
+  }
+
+  /* ── COPY EMAIL BUTTON ── */
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  if (copyEmailBtn && navigator.clipboard) {
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('info@empyrealdata.com');
+        copyEmailBtn.textContent = 'Copied';
+        setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 2000);
+      } catch {
+        copyEmailBtn.textContent = 'info@empyrealdata.com';
+      }
+    });
+  } else if (copyEmailBtn) {
+    copyEmailBtn.hidden = true;
+  }
+
+  /* ── CONTACT FORM (/api/contact) ── */
+  const contactForm = document.getElementById('contactForm');
+  const formNote = document.getElementById('formNote');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = contactForm.querySelector('.cta-input');
+      const btn = contactForm.querySelector('.cta-submit');
+      const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+      const email = input.value.trim();
+
+      formNote.classList.remove('is-ok');
+      formNote.textContent = '';
+
+      if (!email || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(email)) {
+        formNote.textContent = 'Please enter a valid work email address.';
+        input.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('is-sending');
+      btn.textContent = 'Sending…';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email,
+            website: contactForm.querySelector('[name="website"]').value,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || 'failed');
+
+        btn.textContent = '✓ We\'ll be in touch!';
+        btn.style.background = 'linear-gradient(135deg, #065f46, #34d399)';
+        formNote.classList.add('is-ok');
+        formNote.textContent = 'Thanks — a data engineer will follow up shortly.';
+        input.value = '';
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = label;
+        formNote.textContent = err.message === 'invalid_email'
+          ? 'Please check your email address and try again.'
+          : 'Sorry, that didn\'t go through. Please email us at info@empyrealdata.com.';
+      } finally {
+        btn.classList.remove('is-sending');
+      }
+    });
+  }
+})();
+</script>
+
+<!-- ── AI ASSISTANT: chat/chat.js (live Cloudflare Worker) ── -->
+<div id="ed-chat" data-api="https://empyreal-chat.gsubrama-2010.workers.dev"></div>
+<script src="/chat/chat.js" defer></script>
+</body>
+</html>
