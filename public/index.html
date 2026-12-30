@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Empyreal Data — Data Engineering &amp; Cloud Data Platforms | Toronto</title>
-  <meta name="description" content="Empyreal Data designs and builds data pipelines, warehouses and cloud data platforms: real-time streaming, ELT automation, data observability and AI/ML data foundations. Based in Toronto, Canada." />
+  <title>Empyreal Data — Data Engineering, Cloud Data Platforms &amp; AI Implementation | Toronto</title>
+  <meta name="description" content="Empyreal Data designs and builds data pipelines, cloud lakehouses, and production AI implementations: real-time streaming, ELT automation, enterprise RAG, MCP agent workflows, and AI guardrails. Based in Toronto, Canada." />
   <link rel="canonical" href="https://www.empyrealdata.com/" />
   <meta name="theme-color" content="#030712" />
 
@@ -51,7 +51,11 @@
       "ETL and ELT automation",
       "Cloud data platforms",
       "Data observability",
-      "AI and ML data foundations"
+      "AI and ML data foundations",
+      "Enterprise AI implementation",
+      "Retrieval-Augmented Generation (RAG)",
+      "Model Context Protocol (MCP) and agentic workflows",
+      "AI observability, evaluations and guardrails"
     ]
   }
   </script>
@@ -1182,8 +1186,8 @@
     /* ── TECH STACK MATRIX ── */
     .stack-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
     }
 
     .stack-col {
@@ -1619,14 +1623,14 @@
       <div class="hero-copy">
         <div class="hero-eyebrow">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          Toronto · Data Engineering &amp; Infrastructure
+          Toronto · Data Engineering, Cloud Platforms &amp; Enterprise AI
         </div>
         <h1 id="hero-heading">
           Engineer the<br />
-          <span class="gradient-text">Future of Data</span>
+          <span class="gradient-text">Future of Data &amp; AI</span>
         </h1>
         <p class="hero-sub">
-          We design and build the pipelines, warehouses, and cloud data platforms that transform raw data into your most dependable operational and analytical asset.
+          We design and build the pipelines, cloud lakehouses, and governed AI systems — from enterprise RAG and MCP agents to observability — that turn raw data into a dependable operational asset.
         </p>
         <div class="hero-actions">
           <a href="#cta" class="btn-primary">
@@ -1660,7 +1664,7 @@
           <div class="arch-tabs" role="tablist" aria-label="Architecture pattern">
             <button type="button" class="arch-tab" role="tab" aria-selected="true" data-arch="streaming">Streaming</button>
             <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="lakehouse">Lakehouse</button>
-            <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="ml">AI / ML</button>
+            <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="ml">AI &amp; Agents</button>
           </div>
         </div>
 
@@ -1714,10 +1718,10 @@
       <div class="section-head reveal">
         <div>
           <div class="eyebrow">What We Build</div>
-          <h2 class="section-title" id="services-heading">End-to-end data engineering, <span>at any scale</span></h2>
+          <h2 class="section-title" id="services-heading">End-to-end data &amp; AI engineering, <span>at any scale</span></h2>
         </div>
         <p class="section-lead">
-          From event streaming and cloud lakehouses to observability and ML foundations — engineered for reliability, clear ownership, and long-term maintainability.
+          From event streaming and cloud lakehouses to enterprise RAG, MCP agent workflows, and AI guardrails — engineered for reliability, clear ownership, and long-term maintainability.
         </p>
       </div>
 
@@ -1725,7 +1729,7 @@
         <button type="button" class="filter-btn" aria-pressed="true" data-filter="all">All Capabilities</button>
         <button type="button" class="filter-btn" aria-pressed="false" data-filter="pipelines">Pipelines &amp; Storage</button>
         <button type="button" class="filter-btn" aria-pressed="false" data-filter="platform">Cloud &amp; Quality</button>
-        <button type="button" class="filter-btn" aria-pressed="false" data-filter="ai">AI / ML</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-filter="ai">AI &amp; Agents</button>
       </div>
 
       <div class="services-grid">
@@ -1823,6 +1827,57 @@
             <span class="tag">Feast</span>
             <span class="tag">MLflow</span>
             <span class="tag">Pinecone</span>
+          </div>
+        </article>
+
+        <article class="service-card reveal" data-cat="ai">
+          <div class="service-top">
+            <div class="service-icon ic-cyan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+            </div>
+            <span class="service-num">07</span>
+          </div>
+          <h3>Enterprise RAG &amp; Knowledge Systems</h3>
+          <p class="service-desc">Grounded retrieval architectures over warehouses, documents, and internal systems — with hybrid search, freshness pipelines, and permission-aware access control.</p>
+          <div class="service-tags">
+            <span class="tag">Snowflake Cortex AI</span>
+            <span class="tag">Amazon Bedrock</span>
+            <span class="tag">Vertex AI</span>
+            <span class="tag">Pinecone</span>
+          </div>
+        </article>
+
+        <article class="service-card reveal" data-cat="ai">
+          <div class="service-top">
+            <div class="service-icon ic-blue">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+            </div>
+            <span class="service-num">08</span>
+          </div>
+          <h3>Agentic Workflows &amp; MCP Integration</h3>
+          <p class="service-desc">Multi-step AI agents and secure Model Context Protocol (MCP) servers connecting LLMs to internal APIs and data platforms under least-privilege OAuth 2.1 scoping.</p>
+          <div class="service-tags">
+            <span class="tag">Claude API</span>
+            <span class="tag">MCP</span>
+            <span class="tag">LangGraph</span>
+            <span class="tag">Azure AI Foundry</span>
+          </div>
+        </article>
+
+        <article class="service-card reveal" data-cat="ai">
+          <div class="service-top">
+            <div class="service-icon ic-violet">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <span class="service-num">09</span>
+          </div>
+          <h3>AI Governance, Evals &amp; Guardrails</h3>
+          <p class="service-desc">End-to-end LLM tracing, automated evaluation suites, prompt-injection hygiene, human-in-the-loop approval gates, and spend controls for auditable production AI.</p>
+          <div class="service-tags">
+            <span class="tag">LangSmith</span>
+            <span class="tag">OpenTelemetry</span>
+            <span class="tag">Guardrails</span>
+            <span class="tag">FinOps Caps</span>
           </div>
         </article>
       </div>
@@ -1989,7 +2044,19 @@
         </div>
 
         <div class="stack-col">
-          <div class="stack-cat">Quality &amp; AI / ML</div>
+          <div class="stack-cat">AI Models, Agents &amp; LLMOps</div>
+          <ul class="stack-list">
+            <li class="stack-item">Anthropic Claude &amp; OpenAI</li>
+            <li class="stack-item">Model Context Protocol (MCP)</li>
+            <li class="stack-item">Amazon Bedrock &amp; Vertex AI</li>
+            <li class="stack-item">Azure AI Foundry</li>
+            <li class="stack-item">Snowflake Cortex AI</li>
+            <li class="stack-item">LangGraph &amp; LangSmith</li>
+          </ul>
+        </div>
+
+        <div class="stack-col">
+          <div class="stack-cat">Quality, ML &amp; Vector</div>
           <ul class="stack-list">
             <li class="stack-item">Monte Carlo</li>
             <li class="stack-item">Great Expectations</li>
@@ -2199,22 +2266,22 @@
       ].join('<br />'),
     },
     ml: {
-      title: 'sample-architecture // ai-ml-foundation',
-      badge: 'ready',
-      flowStart: 'curated tables',
-      flowEnd: 'serving & rag',
+      title: 'sample-architecture // enterprise-ai-agents',
+      badge: 'governed',
+      flowStart: 'curated data',
+      flowEnd: 'audited actions',
       nodes: [
-        { role: '01 · Features', name: 'Feast', sub: 'Offline training &amp; online serving' },
-        { role: '02 · Track', name: 'MLflow', sub: 'Experiment &amp; model registry' },
-        { role: '03 · Retrieve', name: 'Pinecone', sub: 'Indexed embeddings for AI apps' },
+        { role: '01 · Ground', name: 'Cortex / RAG', sub: 'Permission-aware hybrid retrieval' },
+        { role: '02 · Orchestrate', name: 'Claude &amp; MCP', sub: 'Scoped tools via OAuth 2.1 + LangGraph' },
+        { role: '03 · Govern', name: 'LangSmith Evals', sub: 'Tracing, guardrails &amp; spend limits' },
       ],
       terminal: [
-        '<span class="t-comment"># Sample AI / ML data foundation blueprint</span>',
-        '<span class="t-cmd">$ </span>feast materialize-incremental <span class="t-arg">--env</span>=prod',
-        '<span class="t-ok">✓</span> Point-in-time feature views synced to online store',
-        '<span class="t-cmd">$ </span>empyreal index <span class="t-arg">--target</span>=pinecone <span class="t-arg">--validate</span>',
-        '<span class="t-ok">✓</span> Embeddings refreshed &amp; tracked in <span class="t-key">MLflow</span>',
-        '<span class="t-ok">✓</span> Feature drift &amp; quality monitors <span class="t-key">active</span>',
+        '<span class="t-comment"># Sample governed enterprise AI blueprint</span>',
+        '<span class="t-cmd">$ </span>empyreal mcp verify <span class="t-arg">--auth</span>=oauth2.1 <span class="t-arg">--scope</span>=read-only',
+        '<span class="t-ok">✓</span> MCP gateway connected to governed Snowflake &amp; RAG indexes',
+        '<span class="t-cmd">$ </span>empyreal eval run <span class="t-arg">--provider</span>=bedrock/claude <span class="t-arg">--trace</span>=langsmith',
+        '<span class="t-ok">✓</span> Groundedness, schema &amp; prompt-injection checks <span class="t-key">passed</span>',
+        '<span class="t-ok">✓</span> Spend circuit breakers &amp; human approval gates <span class="t-key">active</span>',
         '<span class="t-cmd">$</span> <span class="t-cursor"></span>',
       ].join('<br />'),
     },
